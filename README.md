@@ -3,7 +3,7 @@
 Welcome to my personal developer portfolio — built to showcase my projects, skills, and journey as a Computer Science student focused on AI, cybersecurity, and modern web development.
 
 🔗 **Live Site:**  
-[https://codingraemajor.github.io/parth-portfolio](https://codingraemajor.github.io/parth-portfolio)
+[parth-portfolio-main.vercel.app](parth-portfolio-main.vercel.app)
 
 ---
 
