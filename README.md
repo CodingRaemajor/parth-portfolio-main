@@ -43,7 +43,7 @@ Redesigned with a cohesive editorial engineering aesthetic and zero-build static
 ## Experience Highlights
 
 - **Junior Software Engineer** — *Salesforce* (Regina, SK | Feb 2026 – Aug 2026)
-- **Developer — Enactus Regina** — *University of Regina* (2024 – Present) — Contributed to **Offklass**; 2nd place in both the **TD Ready Commitment Challenge** and **Desjardins Challenge** at the Western Regional Exposition
+- **Developer — Enactus Regina** — *University of Regina* (2024 – Nov 2026) — Contributed to **Offklass** (offline-first AI learning startup); 2nd place in both the **TD Ready Commitment Challenge** and **Desjardins Challenge** at the Western Regional Exposition
 - **AI Trainer** — *Independent* (Remote | Jan 2022 – Present)
 - **Freelance AI Developer & Full-Stack Engineer** — *Independent* (Remote | Jan 2020 – Present)
 
@@ -51,17 +51,14 @@ Redesigned with a cohesive editorial engineering aesthetic and zero-build static
 
 ## Project Highlights
 
-### Resume Featured Projects
+### Resume Featured Projects & Startup
 - **Askian AI — Campus Q&A Assistant** *(Next.js, GPT-4o, RAG, Firebase)* — Source-grounded student assistant with university web content retrieval, image input, persistent memory, citations, and safeguarded responses.
-- **Offklass — Offline AI Learning Platform** *(React Native, Expo, Llama.cpp, On-Device AI)* — Offline-first lessons, quizzes, flashcards, and a local AI tutor running directly on Android devices for Grades 3–11.
+- **Offklass — Offline AI Learning Startup** *(React Native, Expo, Llama.cpp, On-Device AI)* — Offline-first EdTech startup offering lessons, quizzes, flashcards, and a local AI tutor running directly on Android devices for Grades 3–11.
 - **MediLink AI — Emergency Healthcare Assistant** *(Streamlit, AWS SNS, DynamoDB)* — Triage-style symptom analyzer that triggers SMS alerts for high-risk cases and stores summaries for rapid follow-up.
 
 ### Additional Portfolio Projects
 - **FraudGuardAI** — Phishing detection chatbot built on Salesforce Agentforce for banking security.
 - **IoT Anomaly Detector** — Real-time ML dashboard for detecting unusual IoT sensor behavior using Python, Scikit-learn, and Streamlit.
-- **UnknownAI** — Flask-based knowledge chatbot using JSON intents and context awareness.
-- **Deepfake Face Swap** — Real-time face-swapping tool with seamless blending and live Streamlit preview.
-- **Reddit Bot** — Automated content posting script using Python and the public Reddit API.
 
 ---
 

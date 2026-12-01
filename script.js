@@ -135,4 +135,126 @@
     );
     sections.forEach((section) => sectionObserver.observe(section));
   }
+
+  // Email composer modal
+  const openEmailModalBtn = document.getElementById('open-email-modal');
+  const emailModal = document.getElementById('email-modal');
+  const closeEmailModalBtn = document.getElementById('close-email-modal');
+  const senderNameInput = document.getElementById('sender-name');
+  const senderEmailInput = document.getElementById('sender-email');
+  const emailSubjectInput = document.getElementById('email-subject');
+  const emailMessageInput = document.getElementById('email-message');
+  const emailStatus = document.getElementById('email-status');
+  const sendGmailBtn = document.getElementById('send-gmail-btn');
+  const sendMailtoBtn = document.getElementById('send-mailto-btn');
+  const copyDraftBtn = document.getElementById('copy-draft-btn');
+  const targetEmail = 'iparth2166@gmail.com';
+
+  function setEmailStatus(text, isError) {
+    if (!emailStatus) return;
+    emailStatus.textContent = text;
+    emailStatus.classList.toggle('is-error', Boolean(isError));
+  }
+
+  function buildEmailPayload() {
+    const name = senderNameInput ? senderNameInput.value.trim() : '';
+    const replyEmail = senderEmailInput ? senderEmailInput.value.trim() : '';
+    const subject =
+      (emailSubjectInput ? emailSubjectInput.value.trim() : '') ||
+      'Portfolio Inquiry';
+    const rawMessage = emailMessageInput ? emailMessageInput.value.trim() : '';
+
+    if (!rawMessage) {
+      setEmailStatus('Please enter a brief message before sending.', true);
+      if (emailMessageInput) emailMessageInput.focus();
+      return null;
+    }
+
+    const signatureParts = [];
+    if (name) signatureParts.push(`From: ${name}`);
+    if (replyEmail) signatureParts.push(`Reply-To: ${replyEmail}`);
+    const body = signatureParts.length
+      ? `${rawMessage}\n\n---\n${signatureParts.join('\n')}`
+      : rawMessage;
+
+    return { subject, body };
+  }
+
+  function openEmailModal() {
+    if (!emailModal) return;
+    emailModal.hidden = false;
+    setEmailStatus('', false);
+    if (senderNameInput) senderNameInput.focus();
+  }
+
+  function closeEmailModal() {
+    if (!emailModal) return;
+    emailModal.hidden = true;
+    if (openEmailModalBtn) openEmailModalBtn.focus();
+  }
+
+  if (openEmailModalBtn && emailModal) {
+    openEmailModalBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      openEmailModal();
+    });
+  }
+
+  if (closeEmailModalBtn) {
+    closeEmailModalBtn.addEventListener('click', closeEmailModal);
+  }
+
+  if (emailModal) {
+    emailModal.addEventListener('click', (event) => {
+      if (event.target === emailModal) {
+        closeEmailModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !emailModal.hidden) {
+        closeEmailModal();
+      }
+    });
+  }
+
+  if (sendGmailBtn) {
+    sendGmailBtn.addEventListener('click', () => {
+      const payload = buildEmailPayload();
+      if (!payload) return;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      setEmailStatus('Opened Gmail compose in a new tab.', false);
+    });
+  }
+
+  if (sendMailtoBtn) {
+    sendMailtoBtn.addEventListener('click', () => {
+      const payload = buildEmailPayload();
+      if (!payload) return;
+      const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+      window.location.href = mailtoUrl;
+      setEmailStatus('Opening your default mail app...', false);
+    });
+  }
+
+  if (copyDraftBtn) {
+    copyDraftBtn.addEventListener('click', async () => {
+      const payload = buildEmailPayload();
+      const textToCopy = payload
+        ? `To: ${targetEmail}\nSubject: ${payload.subject}\n\n${payload.body}`
+        : targetEmail;
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        setEmailStatus(
+          payload
+            ? 'Copied recipient and message draft to clipboard!'
+            : 'Copied email address to clipboard!',
+          false
+        );
+      } catch {
+        setEmailStatus(`Copy failed — email directly at ${targetEmail}`, true);
+      }
+    });
+  }
 })();

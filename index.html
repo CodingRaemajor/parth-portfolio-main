@@ -293,11 +293,11 @@
                 <h3 class="role-title">Developer &mdash; Enactus Regina</h3>
                 <div class="role-org">University of Regina &bull; Regina, SK</div>
               </div>
-              <span class="role-meta">2024 &ndash; Present</span>
+              <span class="role-meta">2024 &ndash; Nov 2026</span>
             </div>
             <ul class="role-bullets">
-              <li>Contribute to product and engineering for <strong>Offklass</strong>, an offline-first AI learning platform for Grades 3&ndash;11 designed for rural and low-connectivity communities.</li>
-              <li>Collaborate with business, design, and engineering teammates on MVP development, demos, pitches, community testing, and competition preparation.</li>
+              <li>Contributed to product and engineering for <strong>Offklass</strong>, an offline-first AI learning startup for Grades 3&ndash;11 designed for rural and low-connectivity communities.</li>
+              <li>Collaborated with business, design, and engineering teammates on MVP development, demos, pitches, community testing, and competition preparation.</li>
               <li>Helped the Enactus Regina team earn <strong>2nd place</strong> in both the <strong>TD Ready Commitment Challenge</strong> and <strong>Desjardins Challenge</strong> at the Western Regional Exposition.</li>
             </ul>
           </article>
@@ -345,7 +345,7 @@
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn active" data-filter="all">All (8)</button>
+            <button type="button" class="filter-btn active" data-filter="all">All (5)</button>
             <button type="button" class="filter-btn" data-filter="ai">AI &amp; RAG</button>
             <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack &amp; Mobile</button>
             <button type="button" class="filter-btn" data-filter="cloud">Cloud &amp; Security</button>
@@ -376,16 +376,17 @@
           <article class="project-card featured reveal" data-category="ai fullstack">
             <div>
               <div class="project-top">
-                <span class="project-badge badge-featured">Resume Highlight</span>
+                <span class="project-badge badge-featured">Startup</span>
                 <span class="project-badge badge-category">On-Device AI</span>
               </div>
               <h3 class="project-title">Offklass</h3>
-              <p class="project-sub">Offline AI Learning Platform</p>
+              <p class="project-sub">EdTech Startup &bull; Offline AI Learning Platform</p>
               <p class="project-desc">
-                Developed offline lessons, quizzes, flashcards, and a local AI tutor for Grades 3&ndash;11 that runs directly on Android devices without requiring continuous internet access.
+                Offline-first AI learning startup for Grades 3&ndash;11 offering offline lessons, quizzes, flashcards, and a local AI tutor that runs directly on Android devices without continuous internet access.
               </p>
             </div>
             <div class="project-tags">
+              <span class="tag">Startup</span>
               <span class="tag">React Native</span>
               <span class="tag">Expo</span>
               <span class="tag">Llama.cpp</span>
@@ -446,59 +447,6 @@
               <span class="tag">Streamlit</span>
             </div>
           </article>
-
-          <article class="project-card reveal" data-category="ai fullstack">
-            <div>
-              <div class="project-top">
-                <span class="project-badge badge-category">NLP &bull; Backend</span>
-              </div>
-              <h3 class="project-title">UnknownAI</h3>
-              <p class="project-sub">Intent-Driven Chatbot</p>
-              <p class="project-desc">
-                Knowledge-based conversational chatbot powered by Flask, structured JSON intent definitions, and context-aware response routing.
-              </p>
-            </div>
-            <div class="project-tags">
-              <span class="tag">Flask</span>
-              <span class="tag">Python</span>
-              <span class="tag">JSON Intents</span>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="ai">
-            <div>
-              <div class="project-top">
-                <span class="project-badge badge-category">Computer Vision</span>
-              </div>
-              <h3 class="project-title">Deepfake Face Swap</h3>
-              <p class="project-sub">Real-Time Visual Synthesis</p>
-              <p class="project-desc">
-                Real-time face-swapping application featuring seamless blending and an interactive live preview interface in Streamlit.
-              </p>
-            </div>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Computer Vision</span>
-              <span class="tag">Streamlit</span>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="cloud">
-            <div>
-              <div class="project-top">
-                <span class="project-badge badge-category">Automation</span>
-              </div>
-              <h3 class="project-title">Reddit Bot</h3>
-              <p class="project-sub">Automated Content Pipeline</p>
-              <p class="project-desc">
-                My foundational Python automation project — scheduled and automated Reddit posting integrated with the public Reddit API.
-              </p>
-            </div>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Reddit API</span>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -549,7 +497,7 @@
               Open to software engineering internships, AI/LLM product collaborations, and full-stack freelance engagements.
             </p>
             <div class="hero-actions" style="margin-top: 22px; margin-bottom: 0;">
-              <a href="mailto:iparth2166@gmail.com" class="btn btn-primary">Send Email</a>
+              <a href="mailto:iparth2166@gmail.com" id="open-email-modal" class="btn btn-primary">Send Email</a>
               <a href="Parth_Patel_Software_AI_Resume_Final.pdf" download="Parth_Patel_Software_AI_Resume_Final.pdf" class="btn btn-secondary">Download Resume</a>
             </div>
           </div>
@@ -597,6 +545,55 @@
       </div>
     </div>
   </footer>
+
+  <!-- Email Composer Modal -->
+  <div id="email-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="email-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker" style="margin-bottom: 2px;">Direct Message</span>
+          <h3 id="email-modal-title" class="role-title">Send Email to Parth Patel</h3>
+        </div>
+        <button id="close-email-modal" type="button" class="icon-btn" aria-label="Close email composer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="email-form" class="modal-form" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="sender-name">Your Name</label>
+            <input id="sender-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="sender-email">Your Email</label>
+            <input id="sender-email" name="email" type="email" placeholder="jane@company.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="email-subject">Subject</label>
+          <input id="email-subject" name="subject" type="text" placeholder="Software / AI Opportunity or Project Inquiry" required />
+        </div>
+
+        <div class="form-field">
+          <label for="email-message">Message</label>
+          <textarea id="email-message" name="message" rows="4" placeholder="Hi Parth, I'd love to connect about..." required></textarea>
+        </div>
+
+        <p id="email-status" class="form-status" role="status" aria-live="polite"></p>
+
+        <div class="modal-actions">
+          <button id="send-gmail-btn" type="button" class="btn btn-primary">Open in Gmail</button>
+          <button id="send-mailto-btn" type="button" class="btn btn-secondary">Open Mail App</button>
+          <button id="copy-draft-btn" type="button" class="btn btn-ghost">Copy Email &amp; Draft</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
