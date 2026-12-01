@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-mode="studio">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Parth Patel — Software & AI Developer specializing in LLM/RAG systems, full-stack web apps, React Native mobile platforms, and cloud engineering." />
-  <title>Parth Patel | Software &amp; AI Developer</title>
+  <meta name="description" content="Parth Patel — Interactive Software & AI Developer portfolio featuring a live client-side RAG assistant, neural vector canvas, Offklass startup spotlight, and system architecture inspector." />
+  <title>Parth Patel | Software &amp; AI Systems Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <noscript>
     <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
@@ -15,39 +15,51 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="bg-backdrop" aria-hidden="true"></div>
 
-  <!-- Navigation -->
+  <!-- Live Neural Vector Canvas & Scroll Progress -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Telemetry Bar / Navbar -->
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <span class="brand-mark" aria-hidden="true">PP</span>
-        <span>Parth Patel</span>
+        <span class="brand-text">
+          <span class="brand-name">parth.systems</span>
+          <span class="brand-sub">v2.6 // Regina, SK</span>
+        </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#education">Education</a>
-        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#startup">Startup</a>
+        <a class="nav-link" href="#projects">Systems</a>
+        <a class="nav-link" href="#experience">Timeline</a>
+        <a class="nav-link" href="#skills">Stack</a>
+        <a class="nav-link" href="#contact">Connect</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="https://github.com/CodingRaemajor" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub profile" title="GitHub">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.799 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.744.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.997.108-.775.42-1.305.763-1.605-2.665-.303-5.467-1.332-5.467-5.93 0-1.31.467-2.381 1.235-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.4 3-.403 1.02.003 2.04.136 3 .403 2.29-1.552 3.3-1.23 3.3-1.23.654 1.653.243 2.873.12 3.176.77.84 1.23 1.91 1.23 3.221 0 4.61-2.807 5.625-5.48 5.922.43.372.823 1.102.823 2.222v3.293c0 .32.216.69.825.575C20.565 21.796 24 17.298 24 12c0-6.63-5.373-12-12-12z" />
+        <button id="cmdk-trigger" type="button" class="cmdk-pill" aria-label="Open command palette (Ctrl+K)" title="Command Palette (Ctrl+K / Cmd+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
-        </a>
+          <span>Command</span>
+          <kbd>⌘K</kbd>
+        </button>
 
-        <a href="https://www.linkedin.com/in/parth-patel-4036272a4/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn profile" title="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.3c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.3h-3v-5.6c0-1.337-.026-3.063-1.867-3.063-1.868 0-2.154 1.459-2.154 2.963v5.7h-3v-10h2.881v1.367h.041c.401-.762 1.379-1.563 2.839-1.563 3.036 0 3.6 2.001 3.6 4.602v5.594z" />
+        <button id="blueprint-toggle" type="button" class="icon-btn mode-btn" aria-pressed="false" aria-label="Toggle Blueprint X-Ray mode" title="Toggle Blueprint X-Ray Mode">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M3 9h18" />
+            <path d="M9 21V9" />
           </svg>
-        </a>
+        </button>
 
-        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
-          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle theme" title="Toggle light/dark theme">
+          <svg id="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5" />
             <line x1="12" y1="1" x2="12" y2="3" />
             <line x1="12" y1="21" x2="12" y2="23" />
@@ -58,13 +70,13 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
           </svg>
-          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
 
         <a href="Parth_Patel_Software_AI_Resume_Final.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-btn">
-          Resume
+          Resume.pdf
         </a>
 
         <button id="menu-toggle" type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
@@ -78,33 +90,38 @@
     </div>
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
-      <a class="nav-link" href="#about">About &amp; Skills</a>
-      <a class="nav-link" href="#experience">Experience</a>
-      <a class="nav-link" href="#projects">Projects</a>
-      <a class="nav-link" href="#education">Education &amp; Hackathons</a>
+      <a class="nav-link" href="#startup">Offklass Startup</a>
+      <a class="nav-link" href="#projects">Systems &amp; Projects</a>
+      <a class="nav-link" href="#experience">Experience Timeline</a>
+      <a class="nav-link" href="#skills">Technical Matrix</a>
       <a class="nav-link" href="#contact">Contact</a>
       <a class="nav-link" href="Parth_Patel_Software_AI_Resume_Final.pdf" target="_blank" rel="noopener noreferrer">View Resume (PDF)</a>
     </nav>
   </header>
 
   <main id="main">
-    <!-- Hero Section -->
-    <section id="top" class="hero">
+    <!-- Hero + Interactive RAG Console -->
+    <section id="top" class="hero" data-blueprint="SECTION::HERO_SYSTEM">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>Software Systems Engineering • U of R</span>
+            <span>Ex-Salesforce SWE &bull; Software Systems Engineering @ U of R</span>
           </div>
 
-          <h1 class="hero-title">Parth Patel</h1>
-          <p class="hero-subtitle">Software &amp; AI Developer &bull; LLM / RAG &bull; Full-Stack &amp; Mobile</p>
+          <h1 class="hero-title">
+            <span class="title-line">Parth</span>
+            <span class="title-line accent-gradient">Patel.</span>
+          </h1>
+
+          <p class="hero-subtitle">Software &amp; AI Developer &mdash; LLM / RAG &bull; Full-Stack &amp; Mobile</p>
+
           <p class="hero-summary">
-            Software Systems Engineering student with Junior Software Engineer experience at Salesforce and hands-on experience building LLM-powered, full-stack, mobile, and cloud applications from architecture through deployment.
+            I engineer intelligent systems that run everywhere—from cloud-grounded RAG pipelines to offline LLMs executing directly on Android devices. Formerly a <strong>Junior Software Engineer at Salesforce</strong>, shipping AI products since 2020.
           </p>
 
           <div class="hero-actions">
-            <a href="Parth_Patel_Software_AI_Resume_Final.pdf" download="Parth_Patel_Software_AI_Resume_Final.pdf" class="btn btn-primary">
+            <a href="Parth_Patel_Software_AI_Resume_Final.pdf" download="Parth_Patel_Software_AI_Resume_Final.pdf" class="btn btn-primary magnetic">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
@@ -115,146 +132,135 @@
             <a href="Parth_Patel_Software_AI_Resume_Final.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
               View PDF
             </a>
-            <a href="#projects" class="btn btn-ghost">
-              Explore Projects &rarr;
-            </a>
+            <button type="button" id="hero-email-trigger" class="btn btn-ghost">
+              Send Email &rarr;
+            </button>
           </div>
 
-          <div class="hero-meta">
-            <span class="hero-meta-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              Regina, SK, Canada
-            </span>
-            <span class="hero-meta-item">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-              iparth2166@gmail.com
-            </span>
+          <div class="hero-telemetry">
+            <div class="telemetry-chip">
+              <span class="telemetry-key">ROLE</span>
+              <span class="telemetry-val">Salesforce SWE ('26)</span>
+            </div>
+            <div class="telemetry-chip">
+              <span class="telemetry-key">STARTUP</span>
+              <span class="telemetry-val">Offklass (On-Device AI)</span>
+            </div>
+            <div class="telemetry-chip">
+              <span class="telemetry-key">AWARDS</span>
+              <span class="telemetry-val">2&times; 2nd Place Enactus</span>
+            </div>
+            <div class="telemetry-chip">
+              <span class="telemetry-key">DEGREE</span>
+              <span class="telemetry-val">B.A.Sc. SSE '28</span>
+            </div>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Career snapshot">
-          <div class="hero-card-header">
-            <span>profile.snapshot</span>
-            <div class="window-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+        <!-- Interactive Ask Parth AI (Live Client-Side RAG Console) -->
+        <aside class="rag-console" aria-label="Interactive Ask Parth AI Terminal" data-blueprint="COMPONENT::LIVE_RAG_TERMINAL">
+          <div class="rag-header">
+            <div class="rag-title-group">
+              <span class="rag-pulse" aria-hidden="true"></span>
+              <span class="rag-title">ask-parth.rag</span>
+              <span class="rag-badge">LIVE INDEX</span>
+            </div>
+            <div class="rag-controls">
+              <button type="button" id="rag-clear" class="rag-mini-btn" title="Reset conversation">Reset</button>
             </div>
           </div>
 
-          <div class="highlight-list">
-            <div class="highlight-item">
-              <div class="highlight-label">Industry Experience</div>
-              <div class="highlight-value">Junior Software Engineer &mdash; Salesforce</div>
-              <div class="highlight-sub">Regina, SK &bull; Feb 2026 &ndash; Aug 2026</div>
-            </div>
-
-            <div class="highlight-item">
-              <div class="highlight-label">Competition Impact</div>
-              <div class="highlight-value">2&times; 2nd Place &mdash; Enactus Regina</div>
-              <div class="highlight-sub">TD Ready Commitment &amp; Desjardins Challenges</div>
-            </div>
-
-            <div class="highlight-item">
-              <div class="highlight-label">Core Specialization</div>
-              <div class="highlight-value">LLMs, RAG &amp; End-to-End Delivery</div>
-              <div class="highlight-sub">Python, TypeScript, Next.js, React Native, AWS</div>
-            </div>
-
-            <div class="highlight-item">
-              <div class="highlight-label">Hackathons</div>
-              <div class="highlight-value">4 Featured Tracks Built</div>
-              <div class="highlight-sub">Salesforce Agentforce, MongoDB &times; GCP, AWS, GPT-OSS</div>
+          <div id="rag-feed" class="rag-feed" aria-live="polite">
+            <div class="rag-msg rag-msg-bot">
+              <div class="rag-msg-meta">SYSTEM // VECTOR STORE READY (5 PROJECTS, 4 ROLES)</div>
+              <p>
+                Ask anything about Parth's engineering work—or try a prompt below. Responses retrieve directly from verified resume chunks with citations.
+              </p>
             </div>
           </div>
+
+          <div class="rag-prompts" aria-label="Suggested prompts">
+            <button type="button" class="rag-chip" data-query="Tell me about Salesforce experience">Salesforce SWE</button>
+            <button type="button" class="rag-chip" data-query="What is Offklass startup?">Offklass Startup</button>
+            <button type="button" class="rag-chip" data-query="Explain Askian AI architecture">Askian AI RAG</button>
+            <button type="button" class="rag-chip" data-query="What hackathons and awards?">Awards &amp; Hackathons</button>
+            <button type="button" class="rag-chip" data-query="Show full tech stack">Tech Stack</button>
+          </div>
+
+          <form id="rag-form" class="rag-input-row">
+            <span class="rag-prompt-char" aria-hidden="true">&gt;_</span>
+            <input id="rag-input" type="text" placeholder="Ask about RAG, Salesforce, Offklass, or type 'help'..." autocomplete="off" aria-label="Ask Parth AI" />
+            <button type="submit" class="rag-send-btn">Query</button>
+          </form>
         </aside>
       </div>
+
+      <div class="container hero-hint-bar">
+        <span>Tip: Move your cursor across the canvas to bend the embedding graph &bull; Press <kbd>⌘K</kbd> / <kbd>Ctrl+K</kbd> for Command Palette &bull; Click the Grid icon for Blueprint X-Ray Mode.</span>
+      </div>
     </section>
 
-    <!-- About & Technical Skills -->
-    <section id="about" class="section">
+    <!-- Startup Spotlight: Offklass -->
+    <section id="startup" class="section" data-blueprint="SECTION::STARTUP_SPOTLIGHT">
       <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker">01 / Overview</span>
-            <h2 class="section-title">About &amp; Technical Stack</h2>
+        <div class="startup-banner reveal">
+          <div class="startup-left">
+            <div class="startup-eyebrow">
+              <span class="project-badge badge-featured">Startup Venture</span>
+              <span class="mono-label">Offline-First EdTech &bull; Grades 3&ndash;11</span>
+            </div>
+            <h2 class="startup-title">Offklass &mdash; AI Education Without Internet Barriers</h2>
+            <p class="startup-desc">
+              Built for rural and low-connectivity communities, <strong>Offklass</strong> packages interactive lessons, quizzes, flashcards, and a <strong>local AI tutor powered by Llama.cpp</strong> directly onto Android devices—delivering zero-latency personalized learning offline.
+            </p>
+            <div class="startup-stats">
+              <div class="stat-box">
+                <div class="stat-num">0 ms</div>
+                <div class="stat-label">Cloud Dependency</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">Gr. 3&ndash;11</div>
+                <div class="stat-label">Curriculum Scope</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">2&times; 2nd</div>
+                <div class="stat-label">Western Regional Expo</div>
+              </div>
+            </div>
+            <div class="startup-actions">
+              <button type="button" class="btn btn-primary inspect-trigger" data-project="offklass">
+                Inspect Startup Architecture &rarr;
+              </button>
+              <span class="mono-note">TD Ready Commitment &amp; Desjardins Challenge Winner (2nd Place)</span>
+            </div>
           </div>
-        </div>
 
-        <div class="about-grid">
-          <div class="card about-copy reveal">
-            <p>
-              I am a <strong>Software Systems Engineering</strong> student at the <strong>University of Regina</strong> (expected 2028) with industry experience as a <strong>Junior Software Engineer at Salesforce</strong> and years of independent product delivery.
-            </p>
-            <p>
-              My focus sits at the intersection of <strong>LLM/RAG systems</strong>, <strong>full-stack web &amp; mobile engineering</strong>, and <strong>cloud infrastructure</strong>—from on-device AI tutors built with React Native and Llama.cpp to source-grounded campus assistants and cloud-backed healthcare triage tools.
-            </p>
-            <p>
-              Alongside building production software for clients in education, healthcare, and finance, I also train learners in Python, machine learning, deep learning fundamentals, and prompt engineering.
-            </p>
-            <blockquote class="quote-box">
-              “I don’t just write code — I engineer solutions that think, protect, and evolve.”
-            </blockquote>
-          </div>
-
-          <div class="card reveal">
-            <div class="skills-grid">
-              <div class="skill-group">
-                <h3 class="skill-group-title">Languages</h3>
-                <div class="pill-list">
-                  <span class="pill">Python</span>
-                  <span class="pill">TypeScript / JS</span>
-                  <span class="pill">SQL</span>
-                  <span class="pill">C++</span>
-                  <span class="pill">HTML / CSS</span>
-                </div>
+          <div class="startup-pipeline" aria-label="Offklass edge AI pipeline">
+            <div class="pipeline-header">
+              <span>OFFKLASS // EDGE INFERENCE PIPELINE</span>
+              <span class="status-tag">OFFLINE-READY</span>
+            </div>
+            <div class="pipeline-node">
+              <span class="node-step">01</span>
+              <div>
+                <strong>Local Curriculum Store</strong>
+                <span>Lessons, quizzes &amp; flashcards cached on-device</span>
               </div>
-
-              <div class="skill-group">
-                <h3 class="skill-group-title">AI / ML</h3>
-                <div class="pill-list">
-                  <span class="pill">LLMs</span>
-                  <span class="pill">RAG</span>
-                  <span class="pill">LangChain</span>
-                  <span class="pill">Transformers</span>
-                  <span class="pill">Scikit-learn</span>
-                  <span class="pill">TensorFlow</span>
-                  <span class="pill">Llama.cpp</span>
-                  <span class="pill">OpenAI APIs</span>
-                  <span class="pill">Vector Search</span>
-                </div>
+            </div>
+            <div class="pipeline-connector" aria-hidden="true"></div>
+            <div class="pipeline-node">
+              <span class="node-step">02</span>
+              <div>
+                <strong>React Native + Expo Shell</strong>
+                <span>Cross-platform mobile UI optimized for Android</span>
               </div>
-
-              <div class="skill-group">
-                <h3 class="skill-group-title">Web / Mobile</h3>
-                <div class="pill-list">
-                  <span class="pill">React</span>
-                  <span class="pill">Next.js</span>
-                  <span class="pill">Node.js</span>
-                  <span class="pill">Flask</span>
-                  <span class="pill">Streamlit</span>
-                  <span class="pill">React Native</span>
-                  <span class="pill">Expo</span>
-                  <span class="pill">Tailwind CSS</span>
-                </div>
-              </div>
-
-              <div class="skill-group">
-                <h3 class="skill-group-title">Cloud / Data</h3>
-                <div class="pill-list">
-                  <span class="pill">AWS (EC2, SNS)</span>
-                  <span class="pill">Google Cloud</span>
-                  <span class="pill">Firebase</span>
-                  <span class="pill">MongoDB</span>
-                  <span class="pill">DynamoDB</span>
-                  <span class="pill">Vercel</span>
-                  <span class="pill">WebSockets</span>
-                  <span class="pill">Git / GitHub</span>
-                </div>
+            </div>
+            <div class="pipeline-connector" aria-hidden="true"></div>
+            <div class="pipeline-node highlight-node">
+              <span class="node-step">03</span>
+              <div>
+                <strong>Llama.cpp Local Inference</strong>
+                <span>On-device AI tutor &mdash; zero internet required</span>
               </div>
             </div>
           </div>
@@ -262,18 +268,155 @@
       </div>
     </section>
 
-    <!-- Experience Section -->
-    <section id="experience" class="section">
+    <!-- Interactive Systems & Projects -->
+    <section id="projects" class="section" data-blueprint="SECTION::SYSTEM_PORTFOLIO">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker">02 / Experience</span>
-            <h2 class="section-title">Engineering &amp; Teaching Timeline</h2>
+            <span class="section-kicker">01 / Engineered Systems</span>
+            <h2 class="section-title">Projects &amp; Architecture Inspector</h2>
+            <p class="section-desc">Hover for 3D telemetry tilt. Click any card to inspect its end-to-end system pipeline.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="all">All (5)</button>
+            <button type="button" class="filter-btn" data-filter="ai">AI &amp; RAG</button>
+            <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack &amp; Mobile</button>
+            <button type="button" class="filter-btn" data-filter="cloud">Cloud &amp; Security</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card featured tilt-card reveal" data-category="ai fullstack" data-project="offklass" tabindex="0" role="button" aria-label="Inspect Offklass architecture">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-featured">Startup</span>
+                <span class="project-badge badge-category">On-Device AI</span>
+              </div>
+              <h3 class="project-title">Offklass</h3>
+              <p class="project-sub">EdTech Startup &bull; Offline AI Learning Platform</p>
+              <p class="project-desc">
+                Offline-first AI learning startup for Grades 3&ndash;11 offering offline lessons, quizzes, flashcards, and a local AI tutor running directly on Android devices without continuous internet access.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">Startup</span>
+                <span class="tag">React Native</span>
+                <span class="tag">Expo</span>
+                <span class="tag">Llama.cpp</span>
+              </div>
+              <span class="inspect-link">Inspect Flow &rarr;</span>
+            </div>
+          </article>
+
+          <article class="project-card featured tilt-card reveal" data-category="ai fullstack" data-project="askian" tabindex="0" role="button" aria-label="Inspect Askian AI architecture">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-featured">Resume Highlight</span>
+                <span class="project-badge badge-category">RAG &bull; Web</span>
+              </div>
+              <h3 class="project-title">Askian AI</h3>
+              <p class="project-sub">Campus Q&amp;A Assistant</p>
+              <p class="project-desc">
+                Source-grounded student assistant built using university web content, retrieval-augmented generation, multimodal image input, persistent memory, citations, and safeguarded responses.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">Next.js</span>
+                <span class="tag">GPT-4o</span>
+                <span class="tag">RAG</span>
+                <span class="tag">Firebase</span>
+              </div>
+              <span class="inspect-link">Inspect Flow &rarr;</span>
+            </div>
+          </article>
+
+          <article class="project-card featured tilt-card reveal" data-category="ai cloud" data-project="medilink" tabindex="0" role="button" aria-label="Inspect MediLink AI architecture">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-featured">Resume Highlight</span>
+                <span class="project-badge badge-category">Cloud &bull; Health</span>
+              </div>
+              <h3 class="project-title">MediLink AI</h3>
+              <p class="project-sub">Emergency Healthcare Assistant</p>
+              <p class="project-desc">
+                Triage-style healthcare application that analyzes symptom inputs, triggers automated SMS alerts for high-risk cases via AWS SNS, and stores summaries in DynamoDB.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">Streamlit</span>
+                <span class="tag">AWS SNS</span>
+                <span class="tag">DynamoDB</span>
+              </div>
+              <span class="inspect-link">Inspect Flow &rarr;</span>
+            </div>
+          </article>
+
+          <article class="project-card tilt-card reveal" data-category="ai cloud" data-project="fraudguard" tabindex="0" role="button" aria-label="Inspect FraudGuardAI architecture">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-category">AI Security</span>
+              </div>
+              <h3 class="project-title">FraudGuardAI</h3>
+              <p class="project-sub">Phishing Detection Assistant</p>
+              <p class="project-desc">
+                Phishing detection chatbot built using Salesforce Agentforce to evaluate suspicious messages, detect social-engineering patterns, and strengthen banking security.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">Salesforce Agentforce</span>
+                <span class="tag">Security</span>
+              </div>
+              <span class="inspect-link">Inspect Flow &rarr;</span>
+            </div>
+          </article>
+
+          <article class="project-card tilt-card reveal" data-category="ai cloud" data-project="iot" tabindex="0" role="button" aria-label="Inspect IoT Anomaly Detector architecture">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-category">ML &bull; Telemetry</span>
+              </div>
+              <h3 class="project-title">IoT Anomaly Detector</h3>
+              <p class="project-sub">Real-Time Sensor Monitoring</p>
+              <p class="project-desc">
+                Real-time analytics dashboard using machine learning to detect unusual sensor behavior and anomalous telemetry spikes across IoT systems.
+              </p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Scikit-learn</span>
+                <span class="tag">Streamlit</span>
+              </div>
+              <span class="inspect-link">Inspect Flow &rarr;</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Deployment Log -->
+    <section id="experience" class="section" data-blueprint="SECTION::EXPERIENCE_LOG">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">02 / Execution Log</span>
+            <h2 class="section-title">Experience &amp; Leadership</h2>
           </div>
         </div>
 
         <div class="timeline">
           <article class="timeline-card reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-top">
               <div>
                 <h3 class="role-title">Junior Software Engineer</h3>
@@ -288,6 +431,7 @@
           </article>
 
           <article class="timeline-card reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-top">
               <div>
                 <h3 class="role-title">Developer &mdash; Enactus Regina</h3>
@@ -303,6 +447,7 @@
           </article>
 
           <article class="timeline-card reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-top">
               <div>
                 <h3 class="role-title">AI Trainer</h3>
@@ -317,6 +462,7 @@
           </article>
 
           <article class="timeline-card reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-top">
               <div>
                 <h3 class="role-title">Freelance AI Developer &amp; Full-Stack Engineer</h3>
@@ -334,152 +480,105 @@
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section">
+    <!-- Interactive Technical Matrix + Education -->
+    <section id="skills" class="section" data-blueprint="SECTION::CAPABILITY_MATRIX">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-kicker">03 / Selected Work</span>
-            <h2 class="section-title">Featured &amp; Portfolio Projects</h2>
-            <p class="section-desc">Flagship LLM, on-device AI, cloud, and security systems alongside earlier engineering builds.</p>
+            <span class="section-kicker">03 / Capability Matrix</span>
+            <h2 class="section-title">Technical Stack &amp; Credentials</h2>
+            <p class="section-desc">Select a domain pill below to highlight where those technologies power real builds.</p>
           </div>
 
-          <div class="filter-bar" role="group" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn active" data-filter="all">All (5)</button>
-            <button type="button" class="filter-btn" data-filter="ai">AI &amp; RAG</button>
-            <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack &amp; Mobile</button>
-            <button type="button" class="filter-btn" data-filter="cloud">Cloud &amp; Security</button>
-          </div>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card featured reveal" data-category="ai fullstack">
-            <div>
-              <div class="project-top">
-                <span class="project-badge badge-featured">Resume Highlight</span>
-                <span class="project-badge badge-category">RAG &bull; Web</span>
-              </div>
-              <h3 class="project-title">Askian AI</h3>
-              <p class="project-sub">Campus Q&amp;A Assistant</p>
-              <p class="project-desc">
-                Built a source-grounded student assistant using university web content, retrieval-augmented generation, image input, persistent memory, citations, and safeguarded responses.
-              </p>
-            </div>
-            <div class="project-tags">
-              <span class="tag">Next.js</span>
-              <span class="tag">GPT-4o</span>
-              <span class="tag">RAG</span>
-              <span class="tag">Firebase</span>
-            </div>
-          </article>
-
-          <article class="project-card featured reveal" data-category="ai fullstack">
-            <div>
-              <div class="project-top">
-                <span class="project-badge badge-featured">Startup</span>
-                <span class="project-badge badge-category">On-Device AI</span>
-              </div>
-              <h3 class="project-title">Offklass</h3>
-              <p class="project-sub">EdTech Startup &bull; Offline AI Learning Platform</p>
-              <p class="project-desc">
-                Offline-first AI learning startup for Grades 3&ndash;11 offering offline lessons, quizzes, flashcards, and a local AI tutor that runs directly on Android devices without continuous internet access.
-              </p>
-            </div>
-            <div class="project-tags">
-              <span class="tag">Startup</span>
-              <span class="tag">React Native</span>
-              <span class="tag">Expo</span>
-              <span class="tag">Llama.cpp</span>
-              <span class="tag">On-Device AI</span>
-            </div>
-          </article>
-
-          <article class="project-card featured reveal" data-category="ai cloud">
-            <div>
-              <div class="project-top">
-                <span class="project-badge badge-featured">Resume Highlight</span>
-                <span class="project-badge badge-category">Cloud &bull; Health</span>
-              </div>
-              <h3 class="project-title">MediLink AI</h3>
-              <p class="project-sub">Emergency Healthcare Assistant</p>
-              <p class="project-desc">
-                Built a triage-style application that analyzes symptom inputs, triggers SMS alerts for high-risk cases, and stores summaries for rapid retrieval and follow-up.
-              </p>
-            </div>
-            <div class="project-tags">
-              <span class="tag">Streamlit</span>
-              <span class="tag">AWS SNS</span>
-              <span class="tag">DynamoDB</span>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="ai cloud">
-            <div>
-              <div class="project-top">
-                <span class="project-badge badge-category">AI Security</span>
-              </div>
-              <h3 class="project-title">FraudGuardAI</h3>
-              <p class="project-sub">Phishing Detection Assistant</p>
-              <p class="project-desc">
-                Phishing detection chatbot built using Salesforce Agentforce to help identify social-engineering attempts and improve banking security workflows.
-              </p>
-            </div>
-            <div class="project-tags">
-              <span class="tag">Salesforce Agentforce</span>
-              <span class="tag">Security</span>
-            </div>
-          </article>
-
-          <article class="project-card reveal" data-category="ai cloud">
-            <div>
-              <div class="project-top">
-                <span class="project-badge badge-category">ML &bull; Telemetry</span>
-              </div>
-              <h3 class="project-title">IoT Anomaly Detector</h3>
-              <p class="project-sub">Real-Time Sensor Monitoring</p>
-              <p class="project-desc">
-                Real-time analytics dashboard using machine learning to detect unusual sensor behavior and outlier events in IoT systems.
-              </p>
-            </div>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Scikit-learn</span>
-              <span class="tag">Streamlit</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education & Hackathons -->
-    <section id="education" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <span class="section-kicker">04 / Credentials</span>
-            <h2 class="section-title">Education &amp; Hackathons</h2>
+          <div class="domain-switch" role="group" aria-label="Highlight technical domains">
+            <button type="button" class="domain-btn active" data-domain="all">All Stack</button>
+            <button type="button" class="domain-btn" data-domain="ai">AI / LLM</button>
+            <button type="button" class="domain-btn" data-domain="web">Web / Mobile</button>
+            <button type="button" class="domain-btn" data-domain="cloud">Cloud / Data</button>
           </div>
         </div>
 
-        <div class="edu-grid">
+        <div class="about-grid">
           <div class="card reveal">
-            <span class="section-kicker">Education</span>
-            <h3 class="role-title">University of Regina</h3>
-            <p class="role-org">Regina, SK &bull; Bachelor's in Software Systems Engineering</p>
-            <p class="section-desc">
-              Expected Graduation: <strong>2028</strong>. Coursework and applied engineering focused on software systems architecture, algorithms, AI/ML, mobile applications, and cloud computing.
-            </p>
+            <div class="skills-grid">
+              <div class="skill-group" data-domain-group="lang">
+                <h3 class="skill-group-title">Languages</h3>
+                <div class="pill-list">
+                  <span class="pill" data-domains="ai web cloud">Python</span>
+                  <span class="pill" data-domains="web ai">TypeScript / JS</span>
+                  <span class="pill" data-domains="cloud">SQL</span>
+                  <span class="pill" data-domains="ai">C++</span>
+                  <span class="pill" data-domains="web">HTML / CSS</span>
+                </div>
+              </div>
+
+              <div class="skill-group" data-domain-group="ai">
+                <h3 class="skill-group-title">AI / ML</h3>
+                <div class="pill-list">
+                  <span class="pill" data-domains="ai">LLMs</span>
+                  <span class="pill" data-domains="ai">RAG</span>
+                  <span class="pill" data-domains="ai">LangChain</span>
+                  <span class="pill" data-domains="ai">Transformers</span>
+                  <span class="pill" data-domains="ai">Scikit-learn</span>
+                  <span class="pill" data-domains="ai">TensorFlow</span>
+                  <span class="pill" data-domains="ai web">Llama.cpp</span>
+                  <span class="pill" data-domains="ai">OpenAI APIs</span>
+                  <span class="pill" data-domains="ai cloud">Vector Search</span>
+                </div>
+              </div>
+
+              <div class="skill-group" data-domain-group="web">
+                <h3 class="skill-group-title">Web / Mobile</h3>
+                <div class="pill-list">
+                  <span class="pill" data-domains="web">React</span>
+                  <span class="pill" data-domains="web ai">Next.js</span>
+                  <span class="pill" data-domains="web cloud">Node.js</span>
+                  <span class="pill" data-domains="web">Flask</span>
+                  <span class="pill" data-domains="web ai">Streamlit</span>
+                  <span class="pill" data-domains="web ai">React Native</span>
+                  <span class="pill" data-domains="web">Expo</span>
+                  <span class="pill" data-domains="web">Tailwind CSS</span>
+                </div>
+              </div>
+
+              <div class="skill-group" data-domain-group="cloud">
+                <h3 class="skill-group-title">Cloud / Data</h3>
+                <div class="pill-list">
+                  <span class="pill" data-domains="cloud">AWS (EC2, SNS)</span>
+                  <span class="pill" data-domains="cloud">Google Cloud</span>
+                  <span class="pill" data-domains="cloud web">Firebase</span>
+                  <span class="pill" data-domains="cloud">MongoDB</span>
+                  <span class="pill" data-domains="cloud">DynamoDB</span>
+                  <span class="pill" data-domains="cloud web">Vercel</span>
+                  <span class="pill" data-domains="cloud web">WebSockets</span>
+                  <span class="pill" data-domains="cloud web ai">Git / GitHub</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="card reveal">
-            <span class="section-kicker">Selected Hackathons</span>
-            <h3 class="role-title">Rapid Prototyping &amp; Applied AI</h3>
-            <p class="section-desc">Shipped working AI, cloud, and agentic solutions across competitive national and industry hackathons:</p>
-            <div class="hackathon-list">
-              <span class="hackathon-chip">Salesforce Agentforce</span>
-              <span class="hackathon-chip">MongoDB &times; Google Cloud</span>
-              <span class="hackathon-chip">AWS Breaking Barriers</span>
-              <span class="hackathon-chip">GPT-OSS</span>
+          <div class="edu-stack">
+            <div class="card reveal">
+              <span class="section-kicker">Education</span>
+              <h3 class="role-title">University of Regina</h3>
+              <p class="role-org">Regina, SK &bull; Bachelor's in Software Systems Engineering</p>
+              <p class="section-desc">
+                Expected Graduation: <strong>2028</strong>. Software Systems Engineering student combining systems architecture foundations with hands-on Salesforce engineering and end-to-end AI delivery.
+              </p>
+              <blockquote class="quote-box">
+                “I don’t just write code — I engineer solutions that think, protect, and evolve.”
+              </blockquote>
+            </div>
+
+            <div class="card reveal">
+              <span class="section-kicker">Selected Hackathons</span>
+              <h3 class="role-title">Rapid Prototyping &amp; Applied AI</h3>
+              <div class="hackathon-list">
+                <span class="hackathon-chip">Salesforce Agentforce</span>
+                <span class="hackathon-chip">MongoDB &times; Google Cloud</span>
+                <span class="hackathon-chip">AWS Breaking Barriers</span>
+                <span class="hackathon-chip">GPT-OSS</span>
+              </div>
             </div>
           </div>
         </div>
@@ -487,17 +586,17 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="section">
+    <section id="contact" class="section" data-blueprint="SECTION::CONTACT_ENDPOINT">
       <div class="container">
         <div class="contact-card reveal">
           <div>
-            <span class="section-kicker">05 / Connect</span>
-            <h2 class="section-title">Let’s Build Something Impactful</h2>
+            <span class="section-kicker">04 / Connect</span>
+            <h2 class="section-title">Let’s Ship Something Remarkable</h2>
             <p class="section-desc">
-              Open to software engineering internships, AI/LLM product collaborations, and full-stack freelance engagements.
+              Open to software engineering internships, AI/LLM product collaborations, and full-stack or mobile builds.
             </p>
             <div class="hero-actions" style="margin-top: 22px; margin-bottom: 0;">
-              <a href="mailto:iparth2166@gmail.com" id="open-email-modal" class="btn btn-primary">Send Email</a>
+              <a href="mailto:iparth2166@gmail.com" id="open-email-modal" class="btn btn-primary magnetic">Send Email</a>
               <a href="Parth_Patel_Software_AI_Resume_Final.pdf" download="Parth_Patel_Software_AI_Resume_Final.pdf" class="btn btn-secondary">Download Resume</a>
             </div>
           </div>
@@ -536,7 +635,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 Parth Patel. All rights reserved.</span>
+      <span>&copy; 2026 Parth Patel &bull; Built as an interactive system.</span>
       <div class="footer-links">
         <a href="https://github.com/CodingRaemajor" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/parth-patel-4036272a4/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -546,7 +645,41 @@
     </div>
   </footer>
 
-  <!-- Email Composer Modal -->
+  <!-- Command Palette Modal (Cmd+K / Ctrl+K) -->
+  <div id="cmdk-modal" class="modal-backdrop" hidden>
+    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmdk-search-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input id="cmdk-input" type="text" placeholder="Type a command, project, or action (e.g., Offklass, Resume, Blueprint)..." autocomplete="off" />
+        <button id="cmdk-close" type="button" class="copy-btn">ESC</button>
+      </div>
+      <div id="cmdk-list" class="cmdk-list" role="listbox"></div>
+    </div>
+  </div>
+
+  <!-- Architecture Inspector Modal -->
+  <div id="arch-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog arch-dialog" role="dialog" aria-modal="true" aria-labelledby="arch-modal-title">
+      <div class="modal-header">
+        <div>
+          <span id="arch-modal-kicker" class="section-kicker" style="margin-bottom: 2px;">System Architecture</span>
+          <h3 id="arch-modal-title" class="role-title">Project</h3>
+        </div>
+        <button id="close-arch-modal" type="button" class="icon-btn" aria-label="Close architecture inspector">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="arch-modal-body" class="arch-body"></div>
+    </div>
+  </div>
+
+  <!-- Workable Email Composer Modal -->
   <div id="email-modal" class="modal-backdrop" hidden>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="email-modal-title">
       <div class="modal-header">

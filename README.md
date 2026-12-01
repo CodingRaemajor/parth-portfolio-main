@@ -1,36 +1,30 @@
-# Parth Patel | Software & AI Developer Portfolio
+# Parth Patel | `parth.systems` — Interactive AI & Software Portfolio
 
-Personal developer portfolio showcasing my engineering experience, LLM/RAG and full-stack projects, technical skills, and updated resume as a **Software Systems Engineering** student at the **University of Regina**.
+An interactive, systems-inspired developer portfolio for **Parth Patel** (**Software & AI Developer | LLM / RAG | Full-Stack & Mobile**) designed to *demonstrate* AI & engineering craft directly in the browser.
 
 **Live Site:** [parth-portfolio-main.vercel.app](https://parth-portfolio-main.vercel.app)  
 **Resume:** [Parth_Patel_Software_AI_Resume_Final.pdf](./Parth_Patel_Software_AI_Resume_Final.pdf)
 
 ---
 
-## About Me
+## Interactive & Creative Features
 
-Software Systems Engineering student (Expected 2028) with industry experience as a **Junior Software Engineer at Salesforce** and hands-on experience building LLM-powered, full-stack, mobile, and cloud applications. Strong in Python, TypeScript, React/Next.js, React Native, AWS, Firebase, MongoDB, RAG, and end-to-end product delivery.
-
----
-
-## Design & Website Features
-
-Redesigned with a cohesive editorial engineering aesthetic and zero-build static architecture:
-
-- **Dark & Light Theme System** — Persistent theme toggle (`localStorage` + system preference detection) powered by CSS custom properties (`styles.css`).
-- **Architectural Grid & Glassmorphic UI** — Crisp bento cards, timeline layout, and high-contrast typography using `Plus Jakarta Sans` and `JetBrains Mono`.
-- **Interactive Project Filtering** — Filter between **All**, **AI & RAG**, **Full-Stack & Mobile**, and **Cloud & Security** builds.
-- **Resume Integration** — Direct **Download Resume** and **View PDF** actions linked to `Parth_Patel_Software_AI_Resume_Final.pdf`.
-- **Responsive & Accessible** — Sticky navigation bar, mobile drawer menu, keyboard focus states, `prefers-reduced-motion` support, scroll-reveal transitions, and one-click email copy.
+- **`ask-parth.rag` Live Client-Side RAG Console** — An embedded retrieval terminal in the hero that answers visitor questions over verified resume chunks with streaming output and inline source citations (plus shell commands like `help`, `whoami`, `ls`, `blueprint`, `theme`, `pulse`, and `email`).
+- **Interactive Neural Embedding Canvas** — A mouse-reactive particle & synaptic network rendered on HTML5 `<canvas>` with click-to-emit shockwave pulses (`prefers-reduced-motion` aware).
+- **`⌘K` / `Ctrl+K` Command Palette** — Keyboard-navigable Spotlight palette to jump to sections, inspect system architectures, open the email composer, or toggle visual modes.
+- **Blueprint X-Ray Mode** — Switch between **Studio** and **Blueprint** schematic mode (`data-mode="blueprint"`) to inspect component boundaries and architectural grid callouts across the entire site.
+- **3D Telemetry Project Cards & Architecture Inspector** — Cursor-tracked 3D tilt cards that open an interactive step-by-step pipeline modal for every system.
+- **Interactive Technical Matrix & Workable Email Composer** — Domain-highlighting skill pills (`AI / LLM`, `Web / Mobile`, `Cloud / Data`) and a multi-channel **Send Email** modal supporting **Open in Gmail**, **Open Mail App (`mailto:`)**, and **Copy Email & Draft**.
+- **Dark & Light Themes** — Persistent theme toggle (`localStorage` + `prefers-color-scheme`).
 
 ---
 
 ## Tech Stack
 
-### Portfolio Site
-- **HTML5** (semantic sections & accessibility landmarks)
-- **CSS3** (custom properties, Flexbox/Grid, responsive breakpoints, glassmorphism)
-- **Vanilla JavaScript** (`IntersectionObserver` scroll reveal, active section tracking, theme persistence, category filters)
+### Portfolio Implementation
+- **Semantic HTML5** (accessible modals, landmarks, ARIA attributes)
+- **Modern CSS3** (`styles.css` with custom properties, Blueprint X-Ray mode, 3D transforms, and responsive Grid/Flexbox)
+- **Vanilla JavaScript** (`script.js` driving the `<canvas>` neural graph, client-side RAG retrieval, Command Palette, Architecture Inspector, and Email Composer)
 
 ### Core Engineering Stack
 - **Languages:** Python, TypeScript/JavaScript, SQL, C++, HTML/CSS
@@ -40,31 +34,23 @@ Redesigned with a cohesive editorial engineering aesthetic and zero-build static
 
 ---
 
-## Experience Highlights
+## Startup & Featured Systems
+
+- **Offklass — Offline AI Learning Startup** *(React Native, Expo, Llama.cpp, On-Device AI)* — Offline-first EdTech startup for Grades 3–11 delivering lessons, quizzes, flashcards, and a local AI tutor directly on Android devices without continuous internet access.
+- **Askian AI — Campus Q&A Assistant** *(Next.js, GPT-4o, RAG, Firebase)* — Source-grounded student assistant with university web content retrieval, image input, persistent memory, citations, and safeguarded responses.
+- **MediLink AI — Emergency Healthcare Assistant** *(Streamlit, AWS SNS, DynamoDB)* — Triage-style symptom analyzer that triggers SMS alerts for high-risk cases and stores summaries for rapid follow-up.
+- **FraudGuardAI** *(Salesforce Agentforce, AI Security)* — Phishing detection chatbot for banking security workflows.
+- **IoT Anomaly Detector** *(Python, Scikit-learn, Streamlit)* — Real-time ML dashboard for detecting unusual sensor behavior in IoT systems.
+
+---
+
+## Experience & Credentials
 
 - **Junior Software Engineer** — *Salesforce* (Regina, SK | Feb 2026 – Aug 2026)
-- **Developer — Enactus Regina** — *University of Regina* (2024 – Nov 2026) — Contributed to **Offklass** (offline-first AI learning startup); 2nd place in both the **TD Ready Commitment Challenge** and **Desjardins Challenge** at the Western Regional Exposition
+- **Developer — Enactus Regina** — *University of Regina* (2024 – Nov 2026) — Contributed to **Offklass**; 2nd place in both the **TD Ready Commitment Challenge** and **Desjardins Challenge** at the Western Regional Exposition
 - **AI Trainer** — *Independent* (Remote | Jan 2022 – Present)
 - **Freelance AI Developer & Full-Stack Engineer** — *Independent* (Remote | Jan 2020 – Present)
-
----
-
-## Project Highlights
-
-### Resume Featured Projects & Startup
-- **Askian AI — Campus Q&A Assistant** *(Next.js, GPT-4o, RAG, Firebase)* — Source-grounded student assistant with university web content retrieval, image input, persistent memory, citations, and safeguarded responses.
-- **Offklass — Offline AI Learning Startup** *(React Native, Expo, Llama.cpp, On-Device AI)* — Offline-first EdTech startup offering lessons, quizzes, flashcards, and a local AI tutor running directly on Android devices for Grades 3–11.
-- **MediLink AI — Emergency Healthcare Assistant** *(Streamlit, AWS SNS, DynamoDB)* — Triage-style symptom analyzer that triggers SMS alerts for high-risk cases and stores summaries for rapid follow-up.
-
-### Additional Portfolio Projects
-- **FraudGuardAI** — Phishing detection chatbot built on Salesforce Agentforce for banking security.
-- **IoT Anomaly Detector** — Real-time ML dashboard for detecting unusual IoT sensor behavior using Python, Scikit-learn, and Streamlit.
-
----
-
-## Education & Hackathons
-
-- **University of Regina** (Regina, SK) — Bachelor's in Software Systems Engineering *(Expected 2028)*
+- **Education:** University of Regina — Bachelor's in Software Systems Engineering *(Expected 2028)*
 - **Selected Hackathons:** Salesforce Agentforce, MongoDB × Google Cloud, AWS Breaking Barriers, GPT-OSS
 
 ---
@@ -73,9 +59,9 @@ Redesigned with a cohesive editorial engineering aesthetic and zero-build static
 
 ```text
 parth-portfolio-main/
-├── index.html                               # Semantic portfolio page structure
-├── styles.css                               # Theme variables, layout, and responsive styles
-├── script.js                                # Theme toggle, filters, scroll reveal, and clipboard copy
+├── index.html                               # Interactive portfolio structure & modals
+├── styles.css                               # Dark/Light/Blueprint themes, 3D cards, responsive layout
+├── script.js                                # Neural canvas, RAG engine, Cmd+K, Architecture Inspector & Email modal
 ├── Parth_Patel_Software_AI_Resume_Final.pdf # Updated resume PDF
 ├── README.md                                # Project documentation
 ├── LICENSE                                  # MIT License
