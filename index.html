@@ -1,277 +1,603 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Parth Patel | Portfolio</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-  <style>
-    body {
-      background: linear-gradient(-45deg, #0f172a, #1e293b, #0c4a6e, #1e293b, #1e40af, #f97316);
-      background-size: 400% 400%;
-      animation: gradient 15s ease infinite;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
-      animation: twinkle 3s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-
-    @keyframes gradient {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes twinkle {
-      0% { opacity: 0.3; }
-      100% { opacity: 0.8; }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-
-    @keyframes pulse-glow {
-      0%, 100% { box-shadow: 0 0 5px rgba(30, 64, 175, 0.5); }
-      50% { box-shadow: 0 0 20px rgba(30, 64, 175, 0.8), 0 0 30px rgba(249, 115, 22, 0.6); }
-    }
-
-    .glass-button {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
-      animation: pulse-glow 2s infinite;
-    }
-
-    .glass-button:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: scale(1.05);
-      box-shadow: 0 0 15px rgba(30, 64, 175, 0.7);
-    }
-
-    .shadow-text {
-      text-shadow: 2px 2px 8px rgba(0,0,0,0.4), 0 0 10px rgba(30, 64, 175, 0.5);
-    }
-
-    .project-card {
-      transition: all 0.3s ease;
-      animation: float 3s ease-in-out infinite;
-    }
-
-    .project-card:hover {
-      transform: translateY(-10px) scale(1.02);
-      box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3);
-      background: linear-gradient(135deg, rgba(30, 64, 175, 0.1), rgba(249, 115, 22, 0.1));
-    }
-
-    .typing {
-      overflow: hidden;
-      border-right: 2px solid #1e40af;
-      white-space: nowrap;
-      animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
-    }
-
-    @keyframes typing {
-      from { width: 0; }
-      to { width: 100%; }
-    }
-
-    @keyframes blink-caret {
-      from, to { border-color: transparent; }
-      50% { border-color: #1e40af; }
-    }
-
-    .neon-text {
-      color: #f97316;
-      text-shadow: 0 0 5px #f97316, 0 0 10px #f97316, 0 0 15px #f97316;
-    }
-
-    .slide-in-left {
-      animation: slideInLeft 1s ease-out;
-    }
-
-    @keyframes slideInLeft {
-      from { transform: translateX(-100%); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-
-    .bounce-in {
-      animation: bounceIn 1s ease-out;
-    }
-
-    @keyframes bounceIn {
-      0% { transform: scale(0.3); opacity: 0; }
-      50% { transform: scale(1.05); }
-      70% { transform: scale(0.9); }
-      100% { transform: scale(1); opacity: 1; }
-    }
-  </style>
+  <meta name="description" content="Parth Patel — Software & AI Developer specializing in LLM/RAG systems, full-stack web apps, React Native mobile platforms, and cloud engineering." />
+  <title>Parth Patel | Software &amp; AI Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <noscript>
+    <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
+  </noscript>
 </head>
-<body class="text-white font-sans transition duration-300">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-backdrop" aria-hidden="true"></div>
 
-  <!-- Social Links -->
-  <div class="w-full flex justify-end p-6 space-x-4 absolute top-0 right-0 z-50">
-    <!-- GitHub Icon -->
-    <a href="https://github.com/CodingRaemajor" target="_blank" class="text-gray-300 hover:text-blue-400 transition duration-300 transform hover:scale-110">
-      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill-rule="evenodd" clip-rule="evenodd"
-          d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.799 8.205 
-             11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416
-             -.546-1.387-1.333-1.756-1.333-1.756-1.09-.744.082-.729.082-.729
-             1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.997
-             .108-.775.42-1.305.763-1.605-2.665-.303-5.467-1.332-5.467-5.93
-             0-1.31.467-2.381 1.235-3.221-.124-.303-.535-1.523.117-3.176
-             0 0 1.008-.322 3.3 1.23.96-.267 1.98-.4 3-.403 1.02.003 2.04.136
-             3 .403 2.29-1.552 3.3-1.23 3.3-1.23.654 1.653.243 2.873.12 3.176
-             .77.84 1.23 1.91 1.23 3.221 0 4.61-2.807 5.625-5.48 5.922.43.372
-             .823 1.102.823 2.222v3.293c0 .32.216.69.825.575C20.565 21.796 
-             24 17.298 24 12c0-6.63-5.373-12-12-12z"/>
-      </svg>
-    </a>
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">PP</span>
+        <span>Parth Patel</span>
+      </a>
 
-    <!-- LinkedIn Icon -->
-    <a href="https://www.linkedin.com/in/parth-patel-4036272a4/" target="_blank" class="text-gray-300 hover:text-blue-400 transition duration-300 transform hover:scale-110">
-      <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 
-          0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.3
-          c-.966 0-1.75-.784-1.75-1.75s.784-1.75 
-          1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 
-          11.3h-3v-5.6c0-1.337-.026-3.063-1.867-3.063-1.868 
-          0-2.154 1.459-2.154 2.963v5.7h-3v-10h2.881v1.367h.041c.401-.762 
-          1.379-1.563 2.839-1.563 3.036 0 3.6 2.001 3.6 4.602v5.594z"/>
-      </svg>
-    </a>
-  </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#education">Education</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
 
-  <!-- Hero Section -->
-  <section class="min-h-screen flex flex-col items-center justify-center text-center p-6 relative">
-    <div class="bounce-in">
-      <h1 class="text-5xl font-extrabold mb-4 shadow-text typing">Parth Patel</h1>
-      <p class="text-lg text-gray-300 mb-6 neon-text" data-aos="fade-up" data-aos-delay="100">
-        Software Engineering Student • AI & Cybersecurity Enthusiast
-      </p>
-      <div class="flex flex-wrap gap-4 justify-center">
-        <a href="PARTH PATEL.pdf" download
-           class="glass-button px-6 py-2 rounded-lg font-semibold hover:scale-105 transition"
-           data-aos="zoom-in" data-aos-delay="200">
-           📄 Download Resume
+      <div class="nav-actions">
+        <a href="https://github.com/CodingRaemajor" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub profile" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.799 8.205 11.387.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.744.082-.729.082-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.997.108-.775.42-1.305.763-1.605-2.665-.303-5.467-1.332-5.467-5.93 0-1.31.467-2.381 1.235-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.4 3-.403 1.02.003 2.04.136 3 .403 2.29-1.552 3.3-1.23 3.3-1.23.654 1.653.243 2.873.12 3.176.77.84 1.23 1.91 1.23 3.221 0 4.61-2.807 5.625-5.48 5.922.43.372.823 1.102.823 2.222v3.293c0 .32.216.69.825.575C20.565 21.796 24 17.298 24 12c0-6.63-5.373-12-12-12z" />
+          </svg>
         </a>
-        <button onclick="toggleDarkMode()"
-                class="glass-button px-6 py-2 rounded-lg font-semibold hover:scale-105 transition"
-                data-aos="zoom-in" data-aos-delay="300">
-          🌓 Toggle Dark Mode
+
+        <a href="https://www.linkedin.com/in/parth-patel-4036272a4/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn profile" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.3c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.3h-3v-5.6c0-1.337-.026-3.063-1.867-3.063-1.868 0-2.154 1.459-2.154 2.963v5.7h-3v-10h2.881v1.367h.041c.401-.762 1.379-1.563 2.839-1.563 3.036 0 3.6 2.001 3.6 4.602v5.594z" />
+          </svg>
+        </a>
+
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <a href="Parth_Patel_Software_AI_Resume_Final.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-btn">
+          Resume
+        </a>
+
+        <button id="menu-toggle" type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
         </button>
       </div>
     </div>
-  </section>
 
-  <!-- About Section -->
-  <section class="p-8 bg-gray-800 bg-opacity-40 slide-in-left">
-    <div class="max-w-3xl mx-auto" data-aos="fade-right">
-      <h2 class="text-3xl font-semibold mb-4 border-b border-blue-500 pb-2 neon-text">About Me</h2>
-      <p class="text-gray-300 leading-relaxed text-lg">
-        I am a passionate and driven Computer Science student at the University of Regina, specializing in software engineering with a strong focus on artificial intelligence, machine learning, and cybersecurity. <br><br>
-        I thrive on building intelligent systems that solve real-world problems — from AI-powered health solutions and secure chatbots to automation tools and real-time analytics platforms. I am deeply interested in the intersection of AI and cybersecurity, and I actively explore ways to leverage modern technology to enhance digital safety and efficiency. <br><br>
-        With hands-on experience in full-stack development, cloud tools (like AWS), and frameworks such as Streamlit, Flask, and Salesforce Agentforce, I bring both technical skill and creative thinking to every project. Whether it's building scalable applications or researching cutting-edge tech, I am committed to turning innovative ideas into impactful digital experiences.
-      </p>
-      <p class="text-blue-400 italic mt-4 text-center text-lg shadow-text">
-        “I don’t just write code — I engineer solutions that think, protect, and evolve.”
-      </p>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <a class="nav-link" href="#about">About &amp; Skills</a>
+      <a class="nav-link" href="#experience">Experience</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#education">Education &amp; Hackathons</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="nav-link" href="Parth_Patel_Software_AI_Resume_Final.pdf" target="_blank" rel="noopener noreferrer">View Resume (PDF)</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Software Systems Engineering • U of R</span>
+          </div>
+
+          <h1 class="hero-title">Parth Patel</h1>
+          <p class="hero-subtitle">Software &amp; AI Developer &bull; LLM / RAG &bull; Full-Stack &amp; Mobile</p>
+          <p class="hero-summary">
+            Software Systems Engineering student with Junior Software Engineer experience at Salesforce and hands-on experience building LLM-powered, full-stack, mobile, and cloud applications from architecture through deployment.
+          </p>
+
+          <div class="hero-actions">
+            <a href="Parth_Patel_Software_AI_Resume_Final.pdf" download="Parth_Patel_Software_AI_Resume_Final.pdf" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download Resume
+            </a>
+            <a href="Parth_Patel_Software_AI_Resume_Final.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              View PDF
+            </a>
+            <a href="#projects" class="btn btn-ghost">
+              Explore Projects &rarr;
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span class="hero-meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Regina, SK, Canada
+            </span>
+            <span class="hero-meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              iparth2166@gmail.com
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Career snapshot">
+          <div class="hero-card-header">
+            <span>profile.snapshot</span>
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="highlight-list">
+            <div class="highlight-item">
+              <div class="highlight-label">Industry Experience</div>
+              <div class="highlight-value">Junior Software Engineer &mdash; Salesforce</div>
+              <div class="highlight-sub">Regina, SK &bull; Feb 2026 &ndash; Aug 2026</div>
+            </div>
+
+            <div class="highlight-item">
+              <div class="highlight-label">Competition Impact</div>
+              <div class="highlight-value">2&times; 2nd Place &mdash; Enactus Regina</div>
+              <div class="highlight-sub">TD Ready Commitment &amp; Desjardins Challenges</div>
+            </div>
+
+            <div class="highlight-item">
+              <div class="highlight-label">Core Specialization</div>
+              <div class="highlight-value">LLMs, RAG &amp; End-to-End Delivery</div>
+              <div class="highlight-sub">Python, TypeScript, Next.js, React Native, AWS</div>
+            </div>
+
+            <div class="highlight-item">
+              <div class="highlight-label">Hackathons</div>
+              <div class="highlight-value">4 Featured Tracks Built</div>
+              <div class="highlight-sub">Salesforce Agentforce, MongoDB &times; GCP, AWS, GPT-OSS</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About & Technical Skills -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">01 / Overview</span>
+            <h2 class="section-title">About &amp; Technical Stack</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="card about-copy reveal">
+            <p>
+              I am a <strong>Software Systems Engineering</strong> student at the <strong>University of Regina</strong> (expected 2028) with industry experience as a <strong>Junior Software Engineer at Salesforce</strong> and years of independent product delivery.
+            </p>
+            <p>
+              My focus sits at the intersection of <strong>LLM/RAG systems</strong>, <strong>full-stack web &amp; mobile engineering</strong>, and <strong>cloud infrastructure</strong>—from on-device AI tutors built with React Native and Llama.cpp to source-grounded campus assistants and cloud-backed healthcare triage tools.
+            </p>
+            <p>
+              Alongside building production software for clients in education, healthcare, and finance, I also train learners in Python, machine learning, deep learning fundamentals, and prompt engineering.
+            </p>
+            <blockquote class="quote-box">
+              “I don’t just write code — I engineer solutions that think, protect, and evolve.”
+            </blockquote>
+          </div>
+
+          <div class="card reveal">
+            <div class="skills-grid">
+              <div class="skill-group">
+                <h3 class="skill-group-title">Languages</h3>
+                <div class="pill-list">
+                  <span class="pill">Python</span>
+                  <span class="pill">TypeScript / JS</span>
+                  <span class="pill">SQL</span>
+                  <span class="pill">C++</span>
+                  <span class="pill">HTML / CSS</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h3 class="skill-group-title">AI / ML</h3>
+                <div class="pill-list">
+                  <span class="pill">LLMs</span>
+                  <span class="pill">RAG</span>
+                  <span class="pill">LangChain</span>
+                  <span class="pill">Transformers</span>
+                  <span class="pill">Scikit-learn</span>
+                  <span class="pill">TensorFlow</span>
+                  <span class="pill">Llama.cpp</span>
+                  <span class="pill">OpenAI APIs</span>
+                  <span class="pill">Vector Search</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h3 class="skill-group-title">Web / Mobile</h3>
+                <div class="pill-list">
+                  <span class="pill">React</span>
+                  <span class="pill">Next.js</span>
+                  <span class="pill">Node.js</span>
+                  <span class="pill">Flask</span>
+                  <span class="pill">Streamlit</span>
+                  <span class="pill">React Native</span>
+                  <span class="pill">Expo</span>
+                  <span class="pill">Tailwind CSS</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <h3 class="skill-group-title">Cloud / Data</h3>
+                <div class="pill-list">
+                  <span class="pill">AWS (EC2, SNS)</span>
+                  <span class="pill">Google Cloud</span>
+                  <span class="pill">Firebase</span>
+                  <span class="pill">MongoDB</span>
+                  <span class="pill">DynamoDB</span>
+                  <span class="pill">Vercel</span>
+                  <span class="pill">WebSockets</span>
+                  <span class="pill">Git / GitHub</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">02 / Experience</span>
+            <h2 class="section-title">Engineering &amp; Teaching Timeline</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-card reveal">
+            <div class="timeline-top">
+              <div>
+                <h3 class="role-title">Junior Software Engineer</h3>
+                <div class="role-org">Salesforce &bull; Regina, SK</div>
+              </div>
+              <span class="role-meta">Feb 2026 &ndash; Aug 2026</span>
+            </div>
+            <ul class="role-bullets">
+              <li>Develop, debug, test, and maintain software features in a collaborative engineering environment, focusing on clean, reliable, and maintainable code.</li>
+              <li>Use Git-based workflows, code reviews, issue tracking, and iterative delivery to resolve defects and support application improvements.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <div class="timeline-top">
+              <div>
+                <h3 class="role-title">Developer &mdash; Enactus Regina</h3>
+                <div class="role-org">University of Regina &bull; Regina, SK</div>
+              </div>
+              <span class="role-meta">2024 &ndash; Present</span>
+            </div>
+            <ul class="role-bullets">
+              <li>Contribute to product and engineering for <strong>Offklass</strong>, an offline-first AI learning platform for Grades 3&ndash;11 designed for rural and low-connectivity communities.</li>
+              <li>Collaborate with business, design, and engineering teammates on MVP development, demos, pitches, community testing, and competition preparation.</li>
+              <li>Helped the Enactus Regina team earn <strong>2nd place</strong> in both the <strong>TD Ready Commitment Challenge</strong> and <strong>Desjardins Challenge</strong> at the Western Regional Exposition.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <div class="timeline-top">
+              <div>
+                <h3 class="role-title">AI Trainer</h3>
+                <div class="role-org">Independent &bull; Remote</div>
+              </div>
+              <span class="role-meta">Jan 2022 &ndash; Present</span>
+            </div>
+            <ul class="role-bullets">
+              <li>Deliver live training in Python, machine learning, deep learning fundamentals, and prompt engineering for learners from beginner to advanced levels.</li>
+              <li>Design structured curricula and hands-on projects including chatbots, classifiers, and data applications to connect theory with practical implementation.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <div class="timeline-top">
+              <div>
+                <h3 class="role-title">Freelance AI Developer &amp; Full-Stack Engineer</h3>
+                <div class="role-org">Independent &bull; Remote</div>
+              </div>
+              <span class="role-meta">Jan 2020 &ndash; Present</span>
+            </div>
+            <ul class="role-bullets">
+              <li>Build and deploy AI-enabled web and mobile applications for education, healthcare, and finance using Python, TypeScript, React/Next.js, React Native, and cloud services.</li>
+              <li>Integrate LLMs, RAG, vector search, Firebase/MongoDB, and API services to deliver contextual assistants, semantic retrieval, personalization, and automation workflows.</li>
+              <li>Translate non-technical client requirements into technical scope, prototypes, and production-ready features while owning development from architecture through deployment.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">03 / Selected Work</span>
+            <h2 class="section-title">Featured &amp; Portfolio Projects</h2>
+            <p class="section-desc">Flagship LLM, on-device AI, cloud, and security systems alongside earlier engineering builds.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="all">All (8)</button>
+            <button type="button" class="filter-btn" data-filter="ai">AI &amp; RAG</button>
+            <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack &amp; Mobile</button>
+            <button type="button" class="filter-btn" data-filter="cloud">Cloud &amp; Security</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card featured reveal" data-category="ai fullstack">
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-featured">Resume Highlight</span>
+                <span class="project-badge badge-category">RAG &bull; Web</span>
+              </div>
+              <h3 class="project-title">Askian AI</h3>
+              <p class="project-sub">Campus Q&amp;A Assistant</p>
+              <p class="project-desc">
+                Built a source-grounded student assistant using university web content, retrieval-augmented generation, image input, persistent memory, citations, and safeguarded responses.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Next.js</span>
+              <span class="tag">GPT-4o</span>
+              <span class="tag">RAG</span>
+              <span class="tag">Firebase</span>
+            </div>
+          </article>
+
+          <article class="project-card featured reveal" data-category="ai fullstack">
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-featured">Resume Highlight</span>
+                <span class="project-badge badge-category">On-Device AI</span>
+              </div>
+              <h3 class="project-title">Offklass</h3>
+              <p class="project-sub">Offline AI Learning Platform</p>
+              <p class="project-desc">
+                Developed offline lessons, quizzes, flashcards, and a local AI tutor for Grades 3&ndash;11 that runs directly on Android devices without requiring continuous internet access.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">React Native</span>
+              <span class="tag">Expo</span>
+              <span class="tag">Llama.cpp</span>
+              <span class="tag">On-Device AI</span>
+            </div>
+          </article>
+
+          <article class="project-card featured reveal" data-category="ai cloud">
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-featured">Resume Highlight</span>
+                <span class="project-badge badge-category">Cloud &bull; Health</span>
+              </div>
+              <h3 class="project-title">MediLink AI</h3>
+              <p class="project-sub">Emergency Healthcare Assistant</p>
+              <p class="project-desc">
+                Built a triage-style application that analyzes symptom inputs, triggers SMS alerts for high-risk cases, and stores summaries for rapid retrieval and follow-up.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Streamlit</span>
+              <span class="tag">AWS SNS</span>
+              <span class="tag">DynamoDB</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai cloud">
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-category">AI Security</span>
+              </div>
+              <h3 class="project-title">FraudGuardAI</h3>
+              <p class="project-sub">Phishing Detection Assistant</p>
+              <p class="project-desc">
+                Phishing detection chatbot built using Salesforce Agentforce to help identify social-engineering attempts and improve banking security workflows.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Salesforce Agentforce</span>
+              <span class="tag">Security</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai cloud">
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-category">ML &bull; Telemetry</span>
+              </div>
+              <h3 class="project-title">IoT Anomaly Detector</h3>
+              <p class="project-sub">Real-Time Sensor Monitoring</p>
+              <p class="project-desc">
+                Real-time analytics dashboard using machine learning to detect unusual sensor behavior and outlier events in IoT systems.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">Streamlit</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai fullstack">
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-category">NLP &bull; Backend</span>
+              </div>
+              <h3 class="project-title">UnknownAI</h3>
+              <p class="project-sub">Intent-Driven Chatbot</p>
+              <p class="project-desc">
+                Knowledge-based conversational chatbot powered by Flask, structured JSON intent definitions, and context-aware response routing.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Flask</span>
+              <span class="tag">Python</span>
+              <span class="tag">JSON Intents</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="ai">
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-category">Computer Vision</span>
+              </div>
+              <h3 class="project-title">Deepfake Face Swap</h3>
+              <p class="project-sub">Real-Time Visual Synthesis</p>
+              <p class="project-desc">
+                Real-time face-swapping application featuring seamless blending and an interactive live preview interface in Streamlit.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Computer Vision</span>
+              <span class="tag">Streamlit</span>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="cloud">
+            <div>
+              <div class="project-top">
+                <span class="project-badge badge-category">Automation</span>
+              </div>
+              <h3 class="project-title">Reddit Bot</h3>
+              <p class="project-sub">Automated Content Pipeline</p>
+              <p class="project-desc">
+                My foundational Python automation project — scheduled and automated Reddit posting integrated with the public Reddit API.
+              </p>
+            </div>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Reddit API</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Hackathons -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">04 / Credentials</span>
+            <h2 class="section-title">Education &amp; Hackathons</h2>
+          </div>
+        </div>
+
+        <div class="edu-grid">
+          <div class="card reveal">
+            <span class="section-kicker">Education</span>
+            <h3 class="role-title">University of Regina</h3>
+            <p class="role-org">Regina, SK &bull; Bachelor's in Software Systems Engineering</p>
+            <p class="section-desc">
+              Expected Graduation: <strong>2028</strong>. Coursework and applied engineering focused on software systems architecture, algorithms, AI/ML, mobile applications, and cloud computing.
+            </p>
+          </div>
+
+          <div class="card reveal">
+            <span class="section-kicker">Selected Hackathons</span>
+            <h3 class="role-title">Rapid Prototyping &amp; Applied AI</h3>
+            <p class="section-desc">Shipped working AI, cloud, and agentic solutions across competitive national and industry hackathons:</p>
+            <div class="hackathon-list">
+              <span class="hackathon-chip">Salesforce Agentforce</span>
+              <span class="hackathon-chip">MongoDB &times; Google Cloud</span>
+              <span class="hackathon-chip">AWS Breaking Barriers</span>
+              <span class="hackathon-chip">GPT-OSS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <span class="section-kicker">05 / Connect</span>
+            <h2 class="section-title">Let’s Build Something Impactful</h2>
+            <p class="section-desc">
+              Open to software engineering internships, AI/LLM product collaborations, and full-stack freelance engagements.
+            </p>
+            <div class="hero-actions" style="margin-top: 22px; margin-bottom: 0;">
+              <a href="mailto:iparth2166@gmail.com" class="btn btn-primary">Send Email</a>
+              <a href="Parth_Patel_Software_AI_Resume_Final.pdf" download="Parth_Patel_Software_AI_Resume_Final.pdf" class="btn btn-secondary">Download Resume</a>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <div class="contact-row">
+              <div>
+                <div class="contact-label">Email</div>
+                <a href="mailto:iparth2166@gmail.com" class="contact-value">iparth2166@gmail.com</a>
+              </div>
+              <button id="copy-email" type="button" class="copy-btn">Copy</button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <div class="contact-label">Phone</div>
+                <a href="tel:+13069990255" class="contact-value">+1 (306) 999-0255</a>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <div class="contact-label">Profiles</div>
+                <div class="contact-value">
+                  <a href="https://github.com/CodingRaemajor" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  &nbsp;&bull;&nbsp;
+                  <a href="https://www.linkedin.com/in/parth-patel-4036272a4/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Parth Patel. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="https://github.com/CodingRaemajor" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/parth-patel-4036272a4/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="Parth_Patel_Software_AI_Resume_Final.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
     </div>
-  </section>
-
- <!-- Projects Section -->
-<section class="p-8">
-  <div class="max-w-5xl mx-auto">
-    <h2 class="text-3xl font-semibold mb-6 border-b border-orange-500 pb-2 neon-text" data-aos="fade-up">Projects</h2>
-    <div class="grid md:grid-cols-2 gap-6">
-
-      <div class="bg-gray-800 bg-opacity-40 p-4 rounded-xl shadow-lg project-card" data-aos="fade-up" data-aos-delay="100">
-        <h3 class="text-xl font-semibold mb-2 text-blue-300">MediLink AI</h3>
-        <p class="text-gray-300">Health alert system for rural areas using AWS, Streamlit, SNS.</p>
-      </div>
-
-      <div class="bg-gray-800 bg-opacity-40 p-4 rounded-xl shadow-lg project-card" data-aos="fade-up" data-aos-delay="200">
-        <h3 class="text-xl font-semibold mb-2 text-blue-300">FraudGuardAI</h3>
-        <p class="text-gray-300">Phishing detection chatbot built using Salesforce Agentforce for banking security.</p>
-      </div>
-
-      <div class="bg-gray-800 bg-opacity-40 p-4 rounded-xl shadow-lg project-card" data-aos="fade-up" data-aos-delay="300">
-        <h3 class="text-xl font-semibold mb-2 text-blue-300">UnknownAI</h3>
-        <p class="text-gray-300">Knowledge-based chatbot using Flask, JSON intents and context awareness.</p>
-      </div>
-
-      <div class="bg-gray-800 bg-opacity-40 p-4 rounded-xl shadow-lg project-card" data-aos="fade-up" data-aos-delay="400">
-        <h3 class="text-xl font-semibold mb-2 text-blue-300">IoT Anomaly Detector</h3>
-        <p class="text-gray-300">Real-time dashboard using ML to detect unusual sensor behavior in IoT systems.</p>
-      </div>
-
-      <div class="bg-gray-800 bg-opacity-40 p-4 rounded-xl shadow-lg project-card" data-aos="fade-up" data-aos-delay="500">
-        <h3 class="text-xl font-semibold mb-2 text-blue-300">Reddit Bot</h3>
-        <p class="text-gray-300">My first Python project — automated Reddit posting using their public API.</p>
-      </div>
-
-      <div class="bg-gray-800 bg-opacity-40 p-4 rounded-xl shadow-lg project-card" data-aos="fade-up" data-aos-delay="600">
-        <h3 class="text-xl font-semibold mb-2 text-blue-300">Deepfake Face Swap</h3>
-        <p class="text-gray-300">Real-time face swap tool with seamless blending and live Streamlit preview.</p>
-      </div>
-
-      <div class="bg-gray-800 bg-opacity-40 p-4 rounded-xl shadow-lg project-card" data-aos="fade-up" data-aos-delay="700">
-        <h3 class="text-xl font-semibold mb-2 text-blue-300">Askian AI</h3>
-        <p class="text-gray-300">
-          AI-powered chatbot that answers questions and explains content using a custom RAG pipeline.
-        </p>
-      </div>
-
-      <div class="bg-gray-800 bg-opacity-40 p-4 rounded-xl shadow-lg project-card" data-aos="fade-up" data-aos-delay="800">
-        <h3 class="text-xl font-semibold mb-2 text-blue-300">Offklass</h3>
-        <p class="text-gray-300">
-          Offline-first learning app for Grades 3–11 with videos, flashcards, quizzes, and an AI tutor.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-  <!-- Contact Section -->
-  <section class="p-8 bg-gray-800 bg-opacity-40">
-    <div class="max-w-3xl mx-auto text-center bounce-in" data-aos="fade-in">
-      <h2 class="text-3xl font-semibold mb-4 border-b border-green-500 pb-2 neon-text">Contact Me</h2>
-      <p class="text-gray-300 mb-4">📧 <a href="mailto:iparth2166@gmail.com" class="underline text-blue-400 hover:text-orange-400 transition">iparth2166@gmail.com</a></p>
-      <p class="text-gray-300">Let’s collaborate or just say hi!</p>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="text-center text-gray-500 py-6" data-aos="fade-up">
-    © 2025 Parth Patel. All rights reserved.
   </footer>
 
-  <!-- Scripts -->
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>
-    AOS.init();
-    function toggleDarkMode() {
-      document.body.classList.toggle('bg-white');
-      document.body.classList.toggle('text-black');
-      document.body.classList.toggle('bg-gray-900');
-      document.body.classList.toggle('text-white');
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

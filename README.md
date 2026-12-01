@@ -1,71 +1,100 @@
-# 🚀 Parth Patel | Developer Portfolio
+# Parth Patel | Software & AI Developer Portfolio
 
-Welcome to my personal developer portfolio — built to showcase my projects, skills, and journey as a Computer Science student focused on AI, cybersecurity, and modern web development.
+Personal developer portfolio showcasing my engineering experience, LLM/RAG and full-stack projects, technical skills, and updated resume as a **Software Systems Engineering** student at the **University of Regina**.
 
-🔗 **Live Site:**  
-[parth-portfolio-main.vercel.app](parth-portfolio-main.vercel.app)
-
----
-
-## 💼 About Me
-
-I’m a Computer Science student at the University of Regina with a deep passion for crafting intelligent, secure, and impactful digital solutions. This portfolio highlights my hands-on work in AI, machine learning, web development, and cybersecurity.
+**Live Site:** [parth-portfolio-main.vercel.app](https://parth-portfolio-main.vercel.app)  
+**Resume:** [Parth_Patel_Software_AI_Resume_Final.pdf](./Parth_Patel_Software_AI_Resume_Final.pdf)
 
 ---
 
-## 🛠️ Tech Stack
+## About Me
 
-- **HTML5**, **CSS3**, **JavaScript**
-- **Tailwind CSS** for styling
-- **AOS (Animate On Scroll)** for animations
-- **Streamlit, Flask, Salesforce, React, Next.js** (used in showcased projects)
-- Responsive & accessible design
+Software Systems Engineering student (Expected 2028) with industry experience as a **Junior Software Engineer at Salesforce** and hands-on experience building LLM-powered, full-stack, mobile, and cloud applications. Strong in Python, TypeScript, React/Next.js, React Native, AWS, Firebase, MongoDB, RAG, and end-to-end product delivery.
 
 ---
 
-## 📁 Project Highlights
+## Design & Website Features
 
-- **MediLink AI** – Remote diagnosis and health alert system using AWS & SNS  
-- **FraudGuardAI** – Phishing detection chatbot on Salesforce Agentforce for banking security  
-- **UnknownAI** – Flask-based knowledge chatbot using JSON intents and context awareness  
-- **IoT Anomaly Detector** – Real-time ML dashboard for unusual IoT sensor behavior using Streamlit  
-- **Reddit Bot** – Automated content poster via the Reddit API (first Python project)  
-- **Deepfake Face Swap** – Real-time face-swapping tool with seamless blending and live Streamlit preview  
-- **Askian AI** – AI-powered chatbot that answers questions using a custom RAG pipeline over curated resources  
-- **Offklass** – Offline-first learning app for Grades 3–11 with videos, flashcards, quizzes, and an AI tutor
+Redesigned with a cohesive editorial engineering aesthetic and zero-build static architecture:
 
----
-
-## 📄 License
-
-This project is licensed under the **MIT License**.
-
-MIT License  
-
-Copyright (c) 2025 Parth Patel  
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-IN THE SOFTWARE.
+- **Dark & Light Theme System** — Persistent theme toggle (`localStorage` + system preference detection) powered by CSS custom properties (`styles.css`).
+- **Architectural Grid & Glassmorphic UI** — Crisp bento cards, timeline layout, and high-contrast typography using `Plus Jakarta Sans` and `JetBrains Mono`.
+- **Interactive Project Filtering** — Filter between **All**, **AI & RAG**, **Full-Stack & Mobile**, and **Cloud & Security** builds.
+- **Resume Integration** — Direct **Download Resume** and **View PDF** actions linked to `Parth_Patel_Software_AI_Resume_Final.pdf`.
+- **Responsive & Accessible** — Sticky navigation bar, mobile drawer menu, keyboard focus states, `prefers-reduced-motion` support, scroll-reveal transitions, and one-click email copy.
 
 ---
 
-## 🙌 Connect With Me
+## Tech Stack
 
-- GitHub: [@CodingRaemajor](https://github.com/CodingRaemajor)
-- LinkedIn: [Parth Patel](https://www.linkedin.com/in/parth-patel-4036272a4/)
-- Email: iparth2166@gmail.com
+### Portfolio Site
+- **HTML5** (semantic sections & accessibility landmarks)
+- **CSS3** (custom properties, Flexbox/Grid, responsive breakpoints, glassmorphism)
+- **Vanilla JavaScript** (`IntersectionObserver` scroll reveal, active section tracking, theme persistence, category filters)
+
+### Core Engineering Stack
+- **Languages:** Python, TypeScript/JavaScript, SQL, C++, HTML/CSS
+- **AI / ML:** LLMs, RAG, LangChain, Transformers, Scikit-learn, TensorFlow, Llama.cpp, OpenAI APIs, Vector Search
+- **Web / Mobile:** React, Next.js, Node.js, Flask, Streamlit, React Native, Expo, Tailwind CSS
+- **Cloud / Data:** AWS (EC2, SNS), Google Cloud, Firebase, MongoDB, DynamoDB, Vercel, WebSockets, Git/GitHub
+
+---
+
+## Experience Highlights
+
+- **Junior Software Engineer** — *Salesforce* (Regina, SK | Feb 2026 – Aug 2026)
+- **Developer — Enactus Regina** — *University of Regina* (2024 – Present) — Contributed to **Offklass**; 2nd place in both the **TD Ready Commitment Challenge** and **Desjardins Challenge** at the Western Regional Exposition
+- **AI Trainer** — *Independent* (Remote | Jan 2022 – Present)
+- **Freelance AI Developer & Full-Stack Engineer** — *Independent* (Remote | Jan 2020 – Present)
+
+---
+
+## Project Highlights
+
+### Resume Featured Projects
+- **Askian AI — Campus Q&A Assistant** *(Next.js, GPT-4o, RAG, Firebase)* — Source-grounded student assistant with university web content retrieval, image input, persistent memory, citations, and safeguarded responses.
+- **Offklass — Offline AI Learning Platform** *(React Native, Expo, Llama.cpp, On-Device AI)* — Offline-first lessons, quizzes, flashcards, and a local AI tutor running directly on Android devices for Grades 3–11.
+- **MediLink AI — Emergency Healthcare Assistant** *(Streamlit, AWS SNS, DynamoDB)* — Triage-style symptom analyzer that triggers SMS alerts for high-risk cases and stores summaries for rapid follow-up.
+
+### Additional Portfolio Projects
+- **FraudGuardAI** — Phishing detection chatbot built on Salesforce Agentforce for banking security.
+- **IoT Anomaly Detector** — Real-time ML dashboard for detecting unusual IoT sensor behavior using Python, Scikit-learn, and Streamlit.
+- **UnknownAI** — Flask-based knowledge chatbot using JSON intents and context awareness.
+- **Deepfake Face Swap** — Real-time face-swapping tool with seamless blending and live Streamlit preview.
+- **Reddit Bot** — Automated content posting script using Python and the public Reddit API.
+
+---
+
+## Education & Hackathons
+
+- **University of Regina** (Regina, SK) — Bachelor's in Software Systems Engineering *(Expected 2028)*
+- **Selected Hackathons:** Salesforce Agentforce, MongoDB × Google Cloud, AWS Breaking Barriers, GPT-OSS
+
+---
+
+## Project Structure
+
+```text
+parth-portfolio-main/
+├── index.html                               # Semantic portfolio page structure
+├── styles.css                               # Theme variables, layout, and responsive styles
+├── script.js                                # Theme toggle, filters, scroll reveal, and clipboard copy
+├── Parth_Patel_Software_AI_Resume_Final.pdf # Updated resume PDF
+├── README.md                                # Project documentation
+├── LICENSE                                  # MIT License
+└── .nojekyll                                # Static hosting configuration
+```
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
+
+---
+
+## Connect With Me
+
+- **GitHub:** [@CodingRaemajor](https://github.com/CodingRaemajor)
+- **LinkedIn:** [Parth Patel](https://www.linkedin.com/in/parth-patel-4036272a4/)
+- **Email:** [iparth2166@gmail.com](mailto:iparth2166@gmail.com)
