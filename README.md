@@ -7,15 +7,12 @@ An interactive, systems-inspired developer portfolio for **Parth Patel** (**Soft
 
 ---
 
-## Interactive & Creative Features
+## Interactive Features
 
-- **`ask-parth.rag` Live Client-Side RAG Console** — An embedded retrieval terminal in the hero that answers visitor questions over verified resume chunks with streaming output and inline source citations (plus shell commands like `help`, `whoami`, `ls`, `blueprint`, `theme`, `pulse`, and `email`).
-- **Interactive Neural Embedding Canvas** — A mouse-reactive particle & synaptic network rendered on HTML5 `<canvas>` with click-to-emit shockwave pulses (`prefers-reduced-motion` aware).
-- **`⌘K` / `Ctrl+K` Command Palette** — Keyboard-navigable Spotlight palette to jump to sections, inspect system architectures, open the email composer, or toggle visual modes.
-- **Blueprint X-Ray Mode** — Switch between **Studio** and **Blueprint** schematic mode (`data-mode="blueprint"`) to inspect component boundaries and architectural grid callouts across the entire site.
-- **3D Telemetry Project Cards & Architecture Inspector** — Cursor-tracked 3D tilt cards that open an interactive step-by-step pipeline modal for every system.
+- **Blueprint X-Ray Mode** — Switch between **Studio** and **Blueprint** schematic mode (`data-mode="blueprint"`) to inspect component boundaries and section callouts across the site.
+- **Project Cards & Architecture Inspector** — Filterable project grid (`AI & RAG`, `Full-Stack & Mobile`, `Cloud & Security`) where each card opens an interactive step-by-step pipeline modal.
 - **Interactive Technical Matrix & Workable Email Composer** — Domain-highlighting skill pills (`AI / LLM`, `Web / Mobile`, `Cloud / Data`) and a multi-channel **Send Email** modal supporting **Open in Gmail**, **Open Mail App (`mailto:`)**, and **Copy Email & Draft**.
-- **Dark & Light Themes** — Persistent theme toggle (`localStorage` + `prefers-color-scheme`).
+- **Dark & Light Themes** — Minimal Slate & Indigo palette with a persistent theme toggle (`localStorage` + `prefers-color-scheme`).
 
 ---
 
@@ -23,8 +20,8 @@ An interactive, systems-inspired developer portfolio for **Parth Patel** (**Soft
 
 ### Portfolio Implementation
 - **Semantic HTML5** (accessible modals, landmarks, ARIA attributes)
-- **Modern CSS3** (`styles.css` with custom properties, Blueprint X-Ray mode, 3D transforms, and responsive Grid/Flexbox)
-- **Vanilla JavaScript** (`script.js` driving the `<canvas>` neural graph, client-side RAG retrieval, Command Palette, Architecture Inspector, and Email Composer)
+- **Modern CSS3** (`styles.css` with Minimal Slate & Indigo custom properties, Blueprint X-Ray mode, and responsive Grid/Flexbox)
+- **Vanilla JavaScript** (`script.js` driving project filtering, Architecture Inspector, Blueprint mode, and Email Composer)
 
 ### Core Engineering Stack
 - **Languages:** Python, TypeScript/JavaScript, SQL, C++, HTML/CSS
@@ -60,8 +57,8 @@ An interactive, systems-inspired developer portfolio for **Parth Patel** (**Soft
 ```text
 parth-portfolio-main/
 ├── index.html                               # Interactive portfolio structure & modals
-├── styles.css                               # Dark/Light/Blueprint themes, 3D cards, responsive layout
-├── script.js                                # Neural canvas, RAG engine, Cmd+K, Architecture Inspector & Email modal
+├── styles.css                               # Minimal Slate & Indigo dark/light/Blueprint themes & responsive layout
+├── script.js                                # Navigation, filters, Architecture Inspector & Email modal
 ├── Parth_Patel_Software_AI_Resume_Final.pdf # Updated resume PDF
 ├── README.md                                # Project documentation
 ├── LICENSE                                  # MIT License
