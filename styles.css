@@ -1,29 +1,29 @@
 :root {
-  --bg-primary: #0f1117;
-  --bg-secondary: #151922;
-  --surface: #181c26;
-  --surface-elevated: #1e2330;
-  --surface-hover: #252b3b;
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(129, 140, 248, 0.38);
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --accent: #818cf8;
+  --bg-primary: #050711;
+  --bg-secondary: #0a0f22;
+  --surface: rgba(13, 18, 38, 0.84);
+  --surface-elevated: rgba(18, 25, 52, 0.92);
+  --surface-hover: rgba(25, 34, 68, 0.98);
+  --border: rgba(165, 180, 252, 0.14);
+  --border-strong: rgba(147, 164, 255, 0.4);
+  --text-primary: #f4f6ff;
+  --text-secondary: #cbd5f0;
+  --text-muted: #8d99be;
+  --accent: #93a4ff;
   --accent-solid: #4f46e5;
   --accent-solid-hover: #4338ca;
   --accent-solid-text: #ffffff;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(129, 140, 248, 0.11);
-  --accent-glow: rgba(129, 140, 248, 0.07);
+  --accent-soft: rgba(147, 164, 255, 0.12);
+  --accent-glow: rgba(147, 164, 255, 0.08);
   --accent-status: #4ade80;
   --accent-status-soft: rgba(74, 222, 128, 0.1);
   --accent-status-border: rgba(74, 222, 128, 0.24);
   --accent-error: #f87171;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
-  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.42);
-  --nav-bg: rgba(15, 17, 23, 0.88);
-  --modal-backdrop-bg: rgba(9, 11, 16, 0.72);
+  --shadow-sm: 0 2px 10px rgba(2, 4, 14, 0.36);
+  --shadow-lg: 0 20px 48px rgba(2, 4, 14, 0.56);
+  --nav-bg: rgba(5, 7, 17, 0.82);
+  --modal-backdrop-bg: rgba(4, 6, 15, 0.78);
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 18px;
@@ -33,12 +33,12 @@
 }
 
 [data-theme="light"] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
+  --bg-primary: #f8faff;
+  --bg-secondary: #eef2fb;
   --surface: #ffffff;
-  --surface-elevated: #f8fafc;
-  --surface-hover: #f1f5f9;
-  --border: #e2e8f0;
+  --surface-elevated: #f8faff;
+  --surface-hover: #f1f5fe;
+  --border: #dfe6f5;
   --border-strong: rgba(79, 70, 229, 0.34);
   --text-primary: #0f172a;
   --text-secondary: #334155;
@@ -56,7 +56,7 @@
   --accent-error: #dc2626;
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.08);
-  --nav-bg: rgba(255, 255, 255, 0.9);
+  --nav-bg: rgba(248, 250, 255, 0.9);
   --modal-backdrop-bg: rgba(15, 23, 42, 0.5);
 }
 
@@ -136,6 +136,49 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Deep-space atmosphere & crisp CSS starfield */
+.space-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 48% at 50% -10%, rgba(99, 102, 241, 0.16), transparent 72%),
+    radial-gradient(ellipse 55% 36% at 88% 92%, rgba(139, 92, 246, 0.1), transparent 72%);
+}
+
+.space-backdrop::before,
+.space-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.space-backdrop::before {
+  background-image:
+    radial-gradient(1px 1px at 14% 22%, rgba(244, 246, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 38% 68%, rgba(244, 246, 255, 0.35), transparent),
+    radial-gradient(1px 1px at 62% 16%, rgba(199, 210, 254, 0.4), transparent),
+    radial-gradient(1px 1px at 79% 44%, rgba(244, 246, 255, 0.32), transparent),
+    radial-gradient(1px 1px at 91% 81%, rgba(244, 246, 255, 0.42), transparent),
+    radial-gradient(1px 1px at 24% 88%, rgba(199, 210, 254, 0.3), transparent);
+  background-size: 290px 290px;
+}
+
+.space-backdrop::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 48%, rgba(199, 210, 254, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 51% 32%, rgba(244, 246, 255, 0.42), transparent),
+    radial-gradient(1.5px 1.5px at 73% 76%, rgba(165, 180, 252, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 86% 12%, rgba(244, 246, 255, 0.38), transparent),
+    radial-gradient(1.2px 1.2px at 31% 11%, rgba(244, 246, 255, 0.35), transparent);
+  background-size: 410px 410px;
+}
+
+[data-theme="light"] .space-backdrop {
+  display: none;
 }
 
 a {
@@ -842,6 +885,10 @@ button {
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
+.timeline-card.is-upcoming {
+  border-color: var(--border-strong);
+}
+
 .timeline-card:hover {
   border-color: var(--border-strong);
   transform: translateX(4px);
@@ -889,6 +936,13 @@ button {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: var(--text-muted);
+}
+
+.role-meta-upcoming {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .role-bullets {
@@ -1243,6 +1297,12 @@ button {
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media print {
+  .space-backdrop {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce), print {

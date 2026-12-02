@@ -12,7 +12,7 @@ An interactive, systems-inspired developer portfolio for **Parth Patel** (**Soft
 - **Blueprint X-Ray Mode** — Switch between **Studio** and **Blueprint** schematic mode (`data-mode="blueprint"`) to inspect component boundaries and section callouts across the site.
 - **Project Cards & Architecture Inspector** — Filterable project grid (`AI & RAG`, `Full-Stack & Mobile`, `Cloud & Security`) where each card opens an interactive step-by-step pipeline modal.
 - **Interactive Technical Matrix & Workable Email Composer** — Domain-highlighting skill pills (`AI / LLM`, `Web / Mobile`, `Cloud / Data`) and a multi-channel **Send Email** modal supporting **Open in Gmail**, **Open Mail App (`mailto:`)**, and **Copy Email & Draft**.
-- **Dark & Light Themes** — Minimal Slate & Indigo palette with a persistent theme toggle (`localStorage` + `prefers-color-scheme`).
+- **Dark & Light Themes** — Deep-space dark palette with CSS starfield and a clean light theme toggle (`localStorage` + `prefers-color-scheme`).
 
 ---
 
@@ -20,7 +20,7 @@ An interactive, systems-inspired developer portfolio for **Parth Patel** (**Soft
 
 ### Portfolio Implementation
 - **Semantic HTML5** (accessible modals, landmarks, ARIA attributes)
-- **Modern CSS3** (`styles.css` with Minimal Slate & Indigo custom properties, Blueprint X-Ray mode, and responsive Grid/Flexbox)
+- **Modern CSS3** (`styles.css` with space dark/light/Blueprint custom properties, CSS starfield, and responsive Grid/Flexbox)
 - **Vanilla JavaScript** (`script.js` driving project filtering, Architecture Inspector, Blueprint mode, and Email Composer)
 
 ### Core Engineering Stack
@@ -43,6 +43,7 @@ An interactive, systems-inspired developer portfolio for **Parth Patel** (**Soft
 
 ## Experience & Credentials
 
+- **AI Development Engineer** — *Infosys* (Upcoming)
 - **Junior Software Engineer** — *Salesforce* (Regina, SK | Feb 2026 – Aug 2026)
 - **Developer — Enactus Regina** — *University of Regina* (2024 – Nov 2026) — Contributed to **Offklass**; 2nd place in both the **TD Ready Commitment Challenge** and **Desjardins Challenge** at the Western Regional Exposition
 - **AI Trainer** — *Independent* (Remote | Jan 2022 – Present)
@@ -57,7 +58,7 @@ An interactive, systems-inspired developer portfolio for **Parth Patel** (**Soft
 ```text
 parth-portfolio-main/
 ├── index.html                               # Interactive portfolio structure & modals
-├── styles.css                               # Minimal Slate & Indigo dark/light/Blueprint themes & responsive layout
+├── styles.css                               # Space dark/light/Blueprint themes & responsive layout
 ├── script.js                                # Navigation, filters, Architecture Inspector & Email modal
 ├── Parth_Patel_Software_AI_Resume_Final.pdf # Updated resume PDF
 ├── README.md                                # Project documentation
