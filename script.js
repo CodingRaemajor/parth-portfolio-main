@@ -119,34 +119,53 @@
   }
 
   // =========================================================
-  // 2.5 Space Starfield & Shooting Star Animation
+  // 2.5 Universe Canvas (Planets, Galaxy, Stars & Meteors)
   // =========================================================
   const spaceCanvas = document.getElementById('space-canvas');
 
   if (spaceCanvas && spaceCanvas.getContext && !reducedMotion) {
     const ctx = spaceCanvas.getContext('2d');
-    const STAR_TINTS = ['244, 246, 255', '199, 210, 254', '165, 180, 252'];
+    const STAR_TINTS = [
+      '244, 246, 255',
+      '199, 210, 254',
+      '165, 180, 252',
+      '253, 232, 200'
+    ];
     const parallax = { targetX: 0, targetY: 0, x: 0, y: 0 };
     let stars = [];
+    let galaxySpecks = [];
     let meteors = [];
     let width = 0;
     let height = 0;
     let rafId = null;
     let nextMeteorAt = 0;
 
-    function createStars() {
-      const count = Math.min(165, Math.max(70, Math.floor((width * height) / 11500)));
-      stars = Array.from({ length: count }, () => {
-        const depth = Math.random() * 0.85 + 0.15;
+    function createUniverseObjects() {
+      const count = Math.min(185, Math.max(85, Math.floor((width * height) / 10000)));
+      stars = Array.from({ length: count }, (_, idx) => {
+        const depth = Math.random() * 0.88 + 0.12;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          r: (Math.random() * 1.15 + 0.4) * (0.6 + depth * 0.55),
+          r: (Math.random() * 1.15 + 0.38) * (0.6 + depth * 0.55),
           depth,
           baseAlpha: Math.random() * 0.55 + 0.25,
           twinkleSpeed: Math.random() * 0.0022 + 0.0008,
           twinklePhase: Math.random() * Math.PI * 2,
-          tint: STAR_TINTS[Math.floor(Math.random() * STAR_TINTS.length)]
+          tint: STAR_TINTS[Math.floor(Math.random() * STAR_TINTS.length)],
+          isAnchor: idx % 17 === 0 && depth > 0.65
+        };
+      });
+
+      galaxySpecks = Array.from({ length: 76 }, (_, i) => {
+        const arm = i % 2 === 0 ? 0 : Math.PI;
+        const dist = Math.pow(Math.random(), 0.75);
+        const angle = arm + dist * 3.1 + (Math.random() - 0.5) * 0.55;
+        return {
+          angle,
+          dist,
+          size: Math.random() * 1.3 + 0.4,
+          alpha: (1 - dist * 0.65) * (Math.random() * 0.45 + 0.2)
         };
       });
     }
@@ -158,7 +177,156 @@
       spaceCanvas.width = Math.floor(width * dpr);
       spaceCanvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      createStars();
+      createUniverseObjects();
+    }
+
+    /** Draw a 4-point starlight flare on anchor stars. */
+    function drawStarFlare(x, y, size, alpha, tint) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(${tint}, ${(alpha * 0.65).toFixed(3)})`;
+      ctx.lineWidth = 0.85;
+      ctx.beginPath();
+      ctx.moveTo(x - size, y);
+      ctx.lineTo(x + size, y);
+      ctx.moveTo(x, y - size);
+      ctx.lineTo(x, y + size);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /** Draw a distant spiral galaxy cluster. */
+    function drawGalaxy(cx, cy, radius, now) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.42);
+      ctx.scale(1, 0.44);
+
+      const core = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+      core.addColorStop(0, 'rgba(224, 231, 255, 0.34)');
+      core.addColorStop(0.28, 'rgba(167, 139, 250, 0.18)');
+      core.addColorStop(0.65, 'rgba(99, 102, 241, 0.07)');
+      core.addColorStop(1, 'rgba(99, 102, 241, 0)');
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      const spin = now * 0.000045;
+      for (let i = 0; i < galaxySpecks.length; i++) {
+        const sp = galaxySpecks[i];
+        const a = sp.angle + spin;
+        const px = Math.cos(a) * sp.dist * radius * 0.92;
+        const py = Math.sin(a) * sp.dist * radius * 0.92;
+        ctx.beginPath();
+        ctx.arc(px, py, sp.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(224, 231, 255, ${sp.alpha.toFixed(3)})`;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    /** Draw a shaded 3D sphere with optional atmospheric bands and rim glow. */
+    function drawLitSphere(x, y, r, opts) {
+      const halo = ctx.createRadialGradient(x, y, r * 0.72, x, y, r * 1.65);
+      halo.addColorStop(0, opts.halo);
+      halo.addColorStop(1, 'rgba(5, 7, 17, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 1.65, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.clip();
+
+      const body = ctx.createRadialGradient(
+        x - r * 0.38,
+        y - r * 0.38,
+        r * 0.06,
+        x + r * 0.16,
+        y + r * 0.16,
+        r * 1.18
+      );
+      body.addColorStop(0, opts.lit);
+      body.addColorStop(0.5, opts.mid);
+      body.addColorStop(0.84, opts.shadow);
+      body.addColorStop(1, '#040611');
+      ctx.fillStyle = body;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+
+      if (opts.banded) {
+        ctx.translate(x, y);
+        ctx.rotate(-0.34);
+        const bandY = [-0.46, -0.18, 0.14, 0.42];
+        bandY.forEach((offset, idx) => {
+          ctx.fillStyle = idx % 2 === 0
+            ? 'rgba(224, 231, 255, 0.07)'
+            : 'rgba(15, 23, 42, 0.18)';
+          ctx.fillRect(-r * 1.6, r * offset, r * 3.2, r * 0.16);
+        });
+      }
+      ctx.restore();
+    }
+
+    /** Draw a ringed planet with front/back ring clipping and an orbiting moon. */
+    function drawRingedPlanet(cx, cy, r, now, alpha) {
+      const moonAngle = now * 0.00038;
+      const orbitRx = r * 2.15;
+      const orbitRy = r * 0.68;
+      const tilt = -0.34;
+      const mx = Math.cos(moonAngle) * orbitRx;
+      const my = Math.sin(moonAngle) * orbitRy;
+      const moonScreenX = cx + mx * Math.cos(tilt) - my * Math.sin(tilt);
+      const moonScreenY = cy + mx * Math.sin(tilt) + my * Math.cos(tilt);
+      const moonBehind = Math.sin(moonAngle) < 0;
+
+      const drawRingHalf = (startAngle, endAngle) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tilt);
+
+        const bands = [
+          { rx: r * 1.95, ry: r * 0.48, w: r * 0.14, color: 'rgba(165, 180, 252, 0.34)' },
+          { rx: r * 1.64, ry: r * 0.4, w: r * 0.11, color: 'rgba(199, 210, 254, 0.24)' },
+          { rx: r * 1.38, ry: r * 0.33, w: r * 0.06, color: 'rgba(129, 140, 248, 0.22)' }
+        ];
+        bands.forEach((b) => {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, b.rx, b.ry, 0, startAngle, endAngle);
+          ctx.strokeStyle = b.color;
+          ctx.lineWidth = b.w;
+          ctx.stroke();
+        });
+        ctx.restore();
+      };
+
+      const drawMoon = () => {
+        drawLitSphere(moonScreenX, moonScreenY, Math.max(4, r * 0.15), {
+          halo: 'rgba(199, 210, 254, 0.16)',
+          lit: '#e2e8f0',
+          mid: '#64748b',
+          shadow: '#1e293b',
+          banded: false
+        });
+      };
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      drawRingHalf(Math.PI, Math.PI * 2);
+      if (moonBehind) drawMoon();
+
+      drawLitSphere(cx, cy, r, {
+        halo: 'rgba(129, 140, 248, 0.24)',
+        lit: '#c7d2fe',
+        mid: '#4c52a8',
+        shadow: '#15193a',
+        banded: true
+      });
+
+      drawRingHalf(0, Math.PI);
+      if (!moonBehind) drawMoon();
+      ctx.restore();
     }
 
     function spawnMeteor(now) {
@@ -172,11 +340,11 @@
         y: startY,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        len: 85 + Math.random() * 55,
+        len: 90 + Math.random() * 55,
         life: 0,
         maxLife: 38 + Math.random() * 14
       });
-      nextMeteorAt = now + 4500 + Math.random() * 4500;
+      nextMeteorAt = now + 4200 + Math.random() * 4500;
     }
 
     function drawSpace(now) {
@@ -189,11 +357,21 @@
 
       parallax.x += (parallax.targetX - parallax.x) * 0.035;
       parallax.y += (parallax.targetY - parallax.y) * 0.035;
+      const scrollY = window.scrollY || 0;
 
+      // 1. Distant spiral galaxy
+      drawGalaxy(
+        width * 0.56 + parallax.x * 10,
+        height * 0.16 - scrollY * 0.04 + parallax.y * 8,
+        Math.min(130, Math.max(70, width * 0.1)),
+        now
+      );
+
+      // 2. Twinkling universe stars
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
-        s.y -= 0.08 * s.depth;
-        s.x += 0.025 * s.depth;
+        s.y -= 0.07 * s.depth;
+        s.x += 0.02 * s.depth;
         if (s.y < -22) s.y = height + 22;
         if (s.x > width + 22) s.x = -22;
 
@@ -206,9 +384,50 @@
         ctx.arc(px, py, s.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(3)})`;
         ctx.fill();
+
+        if (s.isAnchor) {
+          drawStarFlare(px, py, s.r * 3.6, alpha, s.tint);
+        }
       }
 
-      if (!nextMeteorAt) nextMeteorAt = now + 2200;
+      // 3. Distant cosmic exoplanets along scroll depth
+      ctx.save();
+      ctx.globalAlpha = 0.56;
+      drawLitSphere(
+        width * 0.09 + parallax.x * 14,
+        height * 0.82 - scrollY * 0.09 + parallax.y * 12,
+        Math.min(36, Math.max(20, width * 0.028)),
+        {
+          halo: 'rgba(217, 119, 145, 0.18)',
+          lit: '#e6a59e',
+          mid: '#72425e',
+          shadow: '#1b122b',
+          banded: false
+        }
+      );
+      drawLitSphere(
+        width * 0.9 + parallax.x * 16,
+        height * 1.08 - scrollY * 0.13 + parallax.y * 12,
+        Math.min(30, Math.max(18, width * 0.024)),
+        {
+          halo: 'rgba(125, 211, 252, 0.18)',
+          lit: '#bae6fd',
+          mid: '#3b6496',
+          shadow: '#0d1833',
+          banded: false
+        }
+      );
+      ctx.restore();
+
+      // 4. Hero Ringed Exoplanet & Orbiting Moon
+      const isCompact = width < 900;
+      const planetR = isCompact ? Math.max(32, width * 0.065) : Math.min(76, width * 0.056);
+      const planetX = (isCompact ? width * 0.84 : width * 0.83) + parallax.x * 24;
+      const planetY = (isCompact ? height * 0.16 : height * 0.31) - scrollY * 0.16 + parallax.y * 20;
+      drawRingedPlanet(planetX, planetY, planetR, now, isCompact ? 0.52 : 0.88);
+
+      // 5. Periodic shooting stars
+      if (!nextMeteorAt) nextMeteorAt = now + 2000;
       if (now >= nextMeteorAt && meteors.length < 1) {
         spawnMeteor(now);
       }
@@ -231,8 +450,8 @@
         const tailY = m.y - (m.vy / mag) * m.len;
 
         const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-        grad.addColorStop(0, `rgba(244, 246, 255, ${(0.85 * fade).toFixed(3)})`);
-        grad.addColorStop(0.35, `rgba(165, 180, 252, ${(0.4 * fade).toFixed(3)})`);
+        grad.addColorStop(0, `rgba(244, 246, 255, ${(0.88 * fade).toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(165, 180, 252, ${(0.42 * fade).toFixed(3)})`);
         grad.addColorStop(1, 'rgba(147, 164, 255, 0)');
 
         ctx.beginPath();
