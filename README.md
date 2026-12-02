@@ -12,7 +12,7 @@ An interactive, systems-inspired developer portfolio for **Parth Patel** (**Soft
 - **Blueprint X-Ray Mode** — Switch between **Studio** and **Blueprint** schematic mode (`data-mode="blueprint"`) to inspect component boundaries and section callouts across the site.
 - **Project Cards & Architecture Inspector** — Filterable project grid (`AI & RAG`, `Full-Stack & Mobile`, `Cloud & Security`) where each card opens an interactive step-by-step pipeline modal.
 - **Interactive Technical Matrix & Workable Email Composer** — Domain-highlighting skill pills (`AI / LLM`, `Web / Mobile`, `Cloud / Data`) and a multi-channel **Send Email** modal supporting **Open in Gmail**, **Open Mail App (`mailto:`)**, and **Copy Email & Draft**.
-- **Dark & Light Themes** — Deep-space dark palette with CSS starfield and a clean light theme toggle (`localStorage` + `prefers-color-scheme`).
+- **Animated Space Theme** — Deep-space dark theme with drifting CSS nebula, parallax twinkling starfield & shooting stars on `<canvas>`, plus a clean light theme toggle (`localStorage` + `prefers-color-scheme`, `prefers-reduced-motion` aware).
 
 ---
 
@@ -20,8 +20,8 @@ An interactive, systems-inspired developer portfolio for **Parth Patel** (**Soft
 
 ### Portfolio Implementation
 - **Semantic HTML5** (accessible modals, landmarks, ARIA attributes)
-- **Modern CSS3** (`styles.css` with space dark/light/Blueprint custom properties, CSS starfield, and responsive Grid/Flexbox)
-- **Vanilla JavaScript** (`script.js` driving project filtering, Architecture Inspector, Blueprint mode, and Email Composer)
+- **Modern CSS3** (`styles.css` with space dark/light/Blueprint custom properties, nebula backdrop, and responsive Grid/Flexbox)
+- **Vanilla JavaScript** (`script.js` driving animated starfield/shooting stars, project filtering, Architecture Inspector, Blueprint mode, and Email Composer)
 
 ### Core Engineering Stack
 - **Languages:** Python, TypeScript/JavaScript, SQL, C++, HTML/CSS
@@ -59,7 +59,7 @@ An interactive, systems-inspired developer portfolio for **Parth Patel** (**Soft
 parth-portfolio-main/
 ├── index.html                               # Interactive portfolio structure & modals
 ├── styles.css                               # Space dark/light/Blueprint themes & responsive layout
-├── script.js                                # Navigation, filters, Architecture Inspector & Email modal
+├── script.js                                # Space starfield animation, navigation, filters, Architecture Inspector & Email modal
 ├── Parth_Patel_Software_AI_Resume_Final.pdf # Updated resume PDF
 ├── README.md                                # Project documentation
 ├── LICENSE                                  # MIT License

@@ -11,6 +11,7 @@
   const sunIcon = document.getElementById('icon-sun');
   const moonIcon = document.getElementById('icon-moon');
   const blueprintToggle = document.getElementById('blueprint-toggle');
+  let syncSpaceAnimation = () => {};
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
@@ -26,6 +27,7 @@
         isLight ? 'Switch to dark mode' : 'Switch to light mode'
       );
     }
+    syncSpaceAnimation();
   }
 
   const savedTheme = localStorage.getItem('portfolio-theme');
@@ -114,6 +116,164 @@
     revealElements.forEach((el) => revealObserver.observe(el));
   } else {
     revealElements.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // =========================================================
+  // 2.5 Space Starfield & Shooting Star Animation
+  // =========================================================
+  const spaceCanvas = document.getElementById('space-canvas');
+
+  if (spaceCanvas && spaceCanvas.getContext && !reducedMotion) {
+    const ctx = spaceCanvas.getContext('2d');
+    const STAR_TINTS = ['244, 246, 255', '199, 210, 254', '165, 180, 252'];
+    const parallax = { targetX: 0, targetY: 0, x: 0, y: 0 };
+    let stars = [];
+    let meteors = [];
+    let width = 0;
+    let height = 0;
+    let rafId = null;
+    let nextMeteorAt = 0;
+
+    function createStars() {
+      const count = Math.min(165, Math.max(70, Math.floor((width * height) / 11500)));
+      stars = Array.from({ length: count }, () => {
+        const depth = Math.random() * 0.85 + 0.15;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: (Math.random() * 1.15 + 0.4) * (0.6 + depth * 0.55),
+          depth,
+          baseAlpha: Math.random() * 0.55 + 0.25,
+          twinkleSpeed: Math.random() * 0.0022 + 0.0008,
+          twinklePhase: Math.random() * Math.PI * 2,
+          tint: STAR_TINTS[Math.floor(Math.random() * STAR_TINTS.length)]
+        };
+      });
+    }
+
+    function resizeSpace() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      spaceCanvas.width = Math.floor(width * dpr);
+      spaceCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createStars();
+    }
+
+    function spawnMeteor(now) {
+      const fromLeft = Math.random() < 0.55;
+      const startX = fromLeft ? Math.random() * width * 0.6 : width * (0.4 + Math.random() * 0.55);
+      const startY = Math.random() * height * 0.35;
+      const angle = fromLeft ? 0.52 + Math.random() * 0.2 : Math.PI - (0.52 + Math.random() * 0.2);
+      const speed = 10 + Math.random() * 4;
+      meteors.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        len: 85 + Math.random() * 55,
+        life: 0,
+        maxLife: 38 + Math.random() * 14
+      });
+      nextMeteorAt = now + 4500 + Math.random() * 4500;
+    }
+
+    function drawSpace(now) {
+      if (document.hidden || root.getAttribute('data-theme') === 'light') {
+        rafId = null;
+        return;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      parallax.x += (parallax.targetX - parallax.x) * 0.035;
+      parallax.y += (parallax.targetY - parallax.y) * 0.035;
+
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.y -= 0.08 * s.depth;
+        s.x += 0.025 * s.depth;
+        if (s.y < -22) s.y = height + 22;
+        if (s.x > width + 22) s.x = -22;
+
+        const px = s.x + parallax.x * s.depth * 18;
+        const py = s.y + parallax.y * s.depth * 18;
+        const twinkle = 0.65 + 0.35 * Math.sin(now * s.twinkleSpeed + s.twinklePhase);
+        const alpha = Math.min(1, s.baseAlpha * twinkle);
+
+        ctx.beginPath();
+        ctx.arc(px, py, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(3)})`;
+        ctx.fill();
+      }
+
+      if (!nextMeteorAt) nextMeteorAt = now + 2200;
+      if (now >= nextMeteorAt && meteors.length < 1) {
+        spawnMeteor(now);
+      }
+
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life += 1;
+
+        const progress = m.life / m.maxLife;
+        if (progress >= 1) {
+          meteors.splice(i, 1);
+          continue;
+        }
+
+        const fade = progress < 0.2 ? progress / 0.2 : 1 - (progress - 0.2) / 0.8;
+        const mag = Math.hypot(m.vx, m.vy) || 1;
+        const tailX = m.x - (m.vx / mag) * m.len;
+        const tailY = m.y - (m.vy / mag) * m.len;
+
+        const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(244, 246, 255, ${(0.85 * fade).toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(165, 180, 252, ${(0.4 * fade).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(147, 164, 255, 0)');
+
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+
+      rafId = window.requestAnimationFrame(drawSpace);
+    }
+
+    syncSpaceAnimation = () => {
+      if (document.hidden || root.getAttribute('data-theme') === 'light') {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        ctx.clearRect(0, 0, width, height);
+        return;
+      }
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(drawSpace);
+      }
+    };
+
+    window.addEventListener('resize', resizeSpace);
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (!width || !height) return;
+        parallax.targetX = (e.clientX / width - 0.5) * -1;
+        parallax.targetY = (e.clientY / height - 0.5) * -1;
+      },
+      { passive: true }
+    );
+    document.addEventListener('visibilitychange', syncSpaceAnimation);
+
+    resizeSpace();
+    syncSpaceAnimation();
   }
 
   // =========================================================
