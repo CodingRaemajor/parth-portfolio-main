@@ -264,37 +264,93 @@ button {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .brand-mark {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--accent-solid);
-  color: var(--accent-solid-text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--accent-soft), var(--bg-secondary) 74%);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.brand:hover .brand-mark {
+  transform: scale(1.05);
+  border-color: var(--accent);
+}
+
+.brand-ring,
+.brand-spinner {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  pointer-events: none;
+}
+
+.brand-spinner {
+  animation: orbitSpin 18s linear infinite;
+}
+
+.brand:hover .brand-spinner {
+  animation-duration: 6s;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.brand-monogram {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.78rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .brand-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 0.94rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-star {
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+
+.brand:hover .brand-star {
+  transform: rotate(45deg);
+}
+
+.brand-domain {
+  color: var(--accent);
 }
 
 .brand-sub {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
@@ -1335,7 +1391,8 @@ button {
   #space-canvas {
     display: none;
   }
-  .space-backdrop {
+  .space-backdrop,
+  .brand-spinner {
     animation: none;
   }
   .reveal {
